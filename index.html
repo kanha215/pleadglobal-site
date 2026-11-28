@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PleadGlobal — Draft faster. AI legal drafting for advocates worldwide</title>
+<meta name="description" content="PleadGlobal is the AI-assisted legal drafting and practice platform for verified advocates, law firms and clients — built country by country, starting with India. Join early access.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pleadglobal.com/">
+<meta property="og:site_name" content="PleadGlobal">
+<meta property="og:title" content="PleadGlobal — Draft faster. AI legal drafting for advocates worldwide">
+<meta property="og:description" content="PleadGlobal is the AI-assisted legal drafting and practice platform for verified advocates, law firms and clients — built country by country, starting with India. Join early access.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pleadglobal.com/">
+<meta property="og:image" content="https://pleadglobal.com/og-image.png">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PleadGlobal — Draft faster. AI legal drafting for advocates worldwide">
+<meta name="twitter:description" content="PleadGlobal is the AI-assisted legal drafting and practice platform for verified advocates, law firms and clients — built country by country, starting with India. Join early access.">
+<meta name="twitter:image" content="https://pleadglobal.com/og-image.png">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module">// Live dotted-world globe (cobe, MIT licence). Markers: India (early access) and the waitlist regions.
+import createGlobe from 'https://cdn.jsdelivr.net/npm/cobe@0.6.3/+esm';
+
+const markers = [
+  { location: [20.59, 78.96], size: 0.1 },   // India
+  { location: [25.2, 55.27], size: 0.05 },   // UAE
+  { location: [24.71, 46.67], size: 0.04 },  // Saudi Arabia
+  { location: [51.5, -0.12], size: 0.05 },   // UK
+  { location: [48.85, 2.35], size: 0.04 },   // Europe
+  { location: [1.35, 103.82], size: 0.05 },  // Singapore
+  { location: [23.81, 90.41], size: 0.04 },  // Bangladesh
+  { location: [-1.29, 36.82], size: 0.05 },  // Kenya
+  { location: [6.52, 3.38], size: 0.04 },    // Nigeria
+  { location: [40.71, -74.0], size: 0.05 },  // USA
+  { location: [43.65, -79.38], size: 0.04 }, // Canada
+  { location: [-33.87, 151.21], size: 0.05 },// Australia
+];
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.querySelectorAll('canvas.cobe').forEach((canvas) => {
+  let phi = -1.25; // start with India facing the viewer
+  let width = canvas.offsetWidth;
+  const onResize = () => { width = canvas.offsetWidth; };
+  addEventListener('resize', onResize);
+  // drag to spin
+  let pointer = null, delta = 0;
+  canvas.addEventListener('pointerdown', (e) => { pointer = e.clientX - delta; canvas.style.cursor = 'grabbing'; });
+  addEventListener('pointerup', () => { pointer = null; canvas.style.cursor = 'grab'; });
+  addEventListener('pointermove', (e) => { if (pointer !== null) delta = e.clientX - pointer; });
+
+  const globe = createGlobe(canvas, {
+    devicePixelRatio: 2,
+    width: width * 2,
+    height: width * 2,
+    phi,
+    theta: 0.28,
+    dark: 1,
+    diffuse: 1.25,
+    mapSamples: 20000,
+    mapBrightness: 7,
+    mapBaseBrightness: 0.02,
+    baseColor: [0.13, 0.16, 0.24],
+    markerColor: [0.91, 0.78, 0.49],
+    glowColor: [0.55, 0.47, 0.3],
+    markers,
+    onRender: (state) => {
+      if (!reduce && pointer === null) phi += 0.0035;
+      state.phi = phi + delta / 200;
+      state.width = width * 2;
+      state.height = width * 2;
+    },
+  });
+  requestAnimationFrame(() => { canvas.style.opacity = '1'; });
+  canvas.addEventListener('webglcontextlost', () => globe.destroy());
+});
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "PleadGlobal", "url": "https://pleadglobal.com", "logo": "https://pleadglobal.com/icon.svg", "email": "info@pleadglobal.com", "description": "PleadGlobal builds a trusted legal practice platform for advocates, law firms and their clients, starting in India.", "areaServed": "Worldwide", "foundingLocation": "India"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "PleadGlobal", "url": "https://pleadglobal.com"}</script>
+</head>
+<body>
+<header class="top" id="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="PleadGlobal home"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b1f4b"/><path d="M14 29V11h7.5a5.5 5.5 0 0 1 0 11H14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.5" cy="28" r="2.6" fill="#c99a3c"/></svg><span>Plead<b>Global</b></span></a>
+  <nav aria-label="Main">
+    <ul class="links" id="links"><li><a href="index.html" class=active>Home</a></li><li class="dd"><button class="ddb" aria-haspopup="true">Product<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="product.html"><b>Platform</b><small>AI drafting, legal library, collaboration</small></a><a href="security.html"><b>Trust &amp; security</b><small>Privacy and data protection</small></a><a href="pricing.html"><b>Pricing</b><small>Plans for advocates and firms</small></a></div></li><li class="dd"><button class="ddb" aria-haspopup="true">Solutions<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="advocates.html"><b>For advocates</b><small>Independent practice</small></a><a href="firms.html"><b>For law firms</b><small>Teams, roles and review</small></a><a href="clients.html"><b>For clients</b><small>Find a verified advocate</small></a></div></li><li class="dd"><button class="ddb" aria-haspopup="true">Company<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="about.html"><b>About &amp; vision</b><small>Why we exist</small></a><a href="global.html"><b>Around the world</b><small>Countries and regions</small></a><a href="faq.html"><b>FAQ</b><small>Common questions</small></a><a href="contact.html"><b>Contact</b><small>Talk to the team</small></a></div></li><li class="m-only"><a href="early-access.html">Get early access</a></li></ul>
+    <a class="btn sm cta" href="early-access.html">Get early access</a>
+    <button class="menu" aria-label="Open menu" aria-controls="links" onclick="document.getElementById('links').classList.toggle('open')">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b1f4b" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </nav>
+</div></header>
+<main>
+
+<section class="hero home"><div class="wrap">
+  <div class="hgrid">
+    <div class="stats l"><div><b>6</b><span>regions on the roadmap</span></div><div><b>3</b><span>sides, one platform</span></div></div>
+    <div class="hcenter"><span class="badge"><span class="dot live"></span>Early access open in India &middot; waitlist worldwide</span>
+      <h1>Draft <em class="shine">faster</em> than<br>the hearing is listed.</h1>
+      <p class="lead">AI drafting support grounded in the law, a library of statutes and judgments, and one trusted place for advocates, firms and their clients.</p>
+      <div class="actions" style="justify-content:center"><a class="btn" href="early-access.html">Get early access</a><a class="btn ghost" href="product.html">Explore the platform</a></div></div>
+    <div class="stats r"><div><b>100%</b><span>quotes from the source</span></div><div><b>1</b><span>law library per country</span></div></div>
+  </div>
+  <div class="home-globe"><div class="globe live" aria-hidden="true"><canvas class="cobe"></canvas>
+<div class="g-tag t1"><span class="dot live"></span>India &middot; Early access</div><div class="g-tag t2"><span class="dot"></span>Middle East &middot; Waitlist</div><div class="g-tag t3"><span class="dot"></span>UK &amp; Europe &middot; Waitlist</div></div></div>
+  <div class="panels">
+    <div class="panel"><div class="ph"><span class="dot live"></span>Drafting assistant</div>
+      <div class="pl"><span>Ground 1 &middot; omnibus allegations</span><em class="ok">Quoted</em></div>
+      <div class="pl"><span>Ground 2 &middot; FIR after legal notice</span><em class="wa">Check</em></div>
+      <div class="pl"><span>Ground 3 &middot; cooperation</span><em class="ok">Done</em></div>
+      <div class="pl"><span>Citations checked</span><em class="ok">4 / 4</em></div></div>
+    <div class="panel"><div class="ph"><span class="dot live"></span>Legal library</div>
+      <div class="big">Local<small>law &amp; courts, per country</small></div>
+      <div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:80%"></i><i style="height:58%"></i><i style="height:92%"></i><i style="height:70%"></i></div>
+      <div class="pl" style="border:0"><span>Old &harr; new law mapped</span><em class="ok">Live</em></div></div>
+    <div class="panel"><div class="ph"><span class="dot live"></span>Matter timeline</div>
+      <div class="tl"><span class="on"></span><div><b>Consultation accepted</b><small>Client &middot; verified advocate</small></div></div>
+      <div class="tl"><span class="on"></span><div><b>Draft shared with client</b><small>2 comments</small></div></div>
+      <div class="tl"><span class="on g"></span><div><b>Sent for signature</b><small>Senior advocate</small></div></div>
+      <div class="tl"><span></span><div><b>Signed &amp; filed</b><small>Court format applied</small></div></div></div>
+  </div>
+</div></section>
+<div class="ticker" aria-hidden="true"><div class="track"><span>Bail &amp; criminal defence</span><span>Divorce &amp; family</span><span>Property &amp; land</span><span>Cyber fraud</span><span>Consumer complaints</span><span>Cheque bounce</span><span>Tenancy &amp; rent</span><span>Corporate &amp; contracts</span><span>Labour &amp; service</span><span>Writs &amp; constitutional</span><span>Arbitration</span><span>Wills &amp; succession</span><span>Motor accident claims</span><span>Intellectual property</span><span>Bail &amp; criminal defence</span><span>Divorce &amp; family</span><span>Property &amp; land</span><span>Cyber fraud</span><span>Consumer complaints</span><span>Cheque bounce</span><span>Tenancy &amp; rent</span><span>Corporate &amp; contracts</span><span>Labour &amp; service</span><span>Writs &amp; constitutional</span><span>Arbitration</span><span>Wills &amp; succession</span><span>Motor accident claims</span><span>Intellectual property</span></div></div>
+<section style="padding:46px 0"><div class="wrap"><div class="comply reveal"><span class="ct">Designed for the world&rsquo;s data-protection laws</span>
+<span class="law">GDPR <small>EU</small></span><span class="law">UK GDPR</span><span class="law">DPDP Act 2023 <small>India</small></span><span class="law">PDPL <small>UAE &amp; Saudi Arabia</small></span><span class="law">PDPA <small>Singapore</small></span><span class="law">POPIA <small>South Africa</small></span></div></div></section>
+<section><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">Why PleadGlobal</span><h2>The legal system runs on people.<br>Their tools haven&rsquo;t kept up.</h2>
+  <p class="lead">Advocates lose hours to work that keeps them from clients. People with a legal problem rarely know where to start or whom to trust. Both deserve better.</p></div>
+  <div class="grid" style="margin-top:44px">
+    <div class="card reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a4 4 0 0 0 6 0L6 7zm12 0l-3 7a4 4 0 0 0 6 0l-3-7z"/></svg></div><h3>Made for advocates</h3><p>Designed around how advocates in India really practise &mdash; their courts, their documents, their day.</p></div>
+    <div class="card reveal"><div class="ico gold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Trust, verified</h3><p>Every advocate is verified before practising on the platform, and acts only within the authority they hold.</p></div>
+    <div class="card reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.6.2 4.6 2 5.3 5.4"/></svg></div><h3>Clearer for clients</h3><p>Plain language, honest expectations and the right advocate for the matter &mdash; without the guesswork.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap split" style="align-items:center">
+  <div class="reveal"><span class="eyebrow">One platform</span><h2>Everything around a matter, in one trusted place.</h2>
+  <p class="lead" style="margin-bottom:0">From the first conversation with a client to the final, signed document &mdash; PleadGlobal brings the work of a matter together, for advocates working alone or as a firm.</p>
+  <ul class="list"><li>AI drafting support, grounded in Indian law</li><li>A searchable library of Acts, rules and judgments</li><li>Connect with the right clients, securely</li><li>Prepare documents that meet your court&rsquo;s format</li><li>Collaborate with your client and your team</li><li>Review, approve and sign with confidence</li></ul>
+  <div class="actions" style="margin-top:26px"><a class="btn" href="product.html">See the platform</a></div></div>
+  <div class="grid two reveal">
+    <div class="card reveal"><div class="ico gold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 15l1.5-6h3L15 15M9.8 12.5h4.4M2 9h3M2 15h3M19 9h3M19 15h3M9 2v3M15 2v3M9 19v3M15 19v3"/></svg></div><h3>AI drafting support</h3><p>Draft faster, grounded in the law.</p></div><div class="card reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></svg></div><h3>Legal library</h3><p>Acts, rules and judgments, searchable.</p></div>
+    <div class="card reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><h3>Review &amp; sign</h3><p>Clear approvals, every time.</p></div><div class="card reveal"><div class="ico gold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Private</h3><p>Client data protected by default.</p></div>
+  </div>
+</div></section>
+
+
+<section><div class="wrap split" style="align-items:center">
+  <div class="reveal"><span class="eyebrow">AI drafting support</span><h2>Draft in minutes what used to take hours &mdash; with the law behind every line.</h2>
+  <p class="lead" style="margin-bottom:0">Describe what you need, and the drafting assistant prepares it from your matter&rsquo;s facts and the relevant law. You review, edit and decide.</p>
+  <ul class="list"><li>Grounds and paragraphs drafted from the relevant provisions and precedents</li><li>Quotations taken word for word from the source &mdash; never invented</li><li>Citations checked against the library, with warnings to review</li><li>Current law first (BNS, BNSS, BSA), with the old law where it matters</li><li>Your client&rsquo;s details stay private</li></ul></div>
+  <div class="card reveal"><div class="ico gold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 15l1.5-6h3L15 15M9.8 12.5h4.4M2 9h3M2 15h3M19 9h3M19 15h3M9 2v3M15 2v3M9 19v3M15 19v3"/></svg></div><h3>The advocate stays in charge</h3><p>The assistant suggests; you decide. Nothing goes into your draft until you insert it, and anything it could not verify is flagged for you to check.</p><div style="margin-top:20px"><a class="btn" href="product.html#ai">How it works</a></div></div>
+</div></section>
+<section class="alt"><div class="wrap split" style="align-items:center">
+  <div class="card reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></svg></div><h3>Search the way you think</h3><p>Ask in plain words &mdash; &ldquo;bail when the chargesheet is late&rdquo; &mdash; and get the right sections and judgments, not just keyword matches.</p></div>
+  <div class="reveal"><span class="eyebrow">Legal library</span><h2>Indian law and case law, in one searchable library.</h2>
+  <p class="lead" style="margin-bottom:0">Central and State Acts, rules, and Supreme Court and High Court judgments &mdash; searchable by meaning, linked straight into your drafts.</p>
+  <ul class="list"><li>Central and State Acts, section by section, with rules</li><li>Supreme Court judgments with headnotes and holdings</li><li>High Court judgments, filtered to your State</li><li>Old and new criminal laws mapped (IPC &harr; BNS, CrPC &harr; BNSS)</li><li>Insert a provision or quotation into your draft in one click</li></ul></div>
+</div></section>
+<section><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">Product tour</span><h2>From first draft to final signature.</h2><p class="lead">See how the work of a matter flows on PleadGlobal.</p></div>
+  <div class="tour reveal"><div class="tabs" role="tablist"><button class="tab on" data-t="draft">Draft</button><button class="tab" data-t="research">Research</button><button class="tab" data-t="collab">Collaborate</button><button class="tab" data-t="sign">Sign &amp; file</button></div><div class="pane on" id="t-draft"><div><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 15l1.5-6h3L15 15M9.8 12.5h4.4M2 9h3M2 15h3M19 9h3M19 15h3M9 2v3M15 2v3M9 19v3M15 19v3"/></svg></div><h3>Draft</h3><p>Describe what you need. The assistant drafts grounds and paragraphs from your facts and the law, quoting sources word for word.</p><ul class="list"><li>Grounds drafted from the relevant provisions</li><li>Quotations exact, from the court&rsquo;s own words</li><li>Unverified items flagged for you</li></ul></div><div><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span class="mt">Anticipatory bail application &middot; Draft v3</span></div>
+<div class="body"><div class="doc">
+<p class="dh">IN THE COURT OF THE SESSIONS JUDGE, DELHI</p>
+<p class="dl"><b>9.</b> That the allegations against the Applicant are general and omnibus, without any specific role attributed to him.</p>
+<p class="dl q"><b>10.</b> As held in <i>Kahkashan Kausar v. State of Bihar</i>, [2022] 1 SCR 558: &ldquo;false implication by way of general omnibus allegations&hellip; would result in misuse of the process of law.&rdquo;</p>
+<p class="dl"><b>11.</b> That the Applicant has cooperated with the inquiry&hellip;</p>
+</div>
+<div class="side"><div class="chip"><span class="dot live"></span>Quote verified</div><div class="chip"><span class="dot live"></span>BNS 85 &middot; in force</div><div class="chip g"><span class="dot"></span>1 fact to confirm</div><div class="chip"><span class="dot live"></span>Delhi HC format</div></div></div></div></div></div><div class="pane" id="t-research"><div><div class="ico gold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></svg></div><h3>Research</h3><p>Ask in plain words and find the sections and judgments that matter, filtered to your court&rsquo;s State.</p><ul class="list"><li>Acts, rules and judgments in one search</li><li>Search by meaning, not just keywords</li><li>Insert into your draft in one click</li></ul></div><div><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span class="mt">Anticipatory bail application &middot; Draft v3</span></div>
+<div class="body"><div class="doc">
+<p class="dh">IN THE COURT OF THE SESSIONS JUDGE, DELHI</p>
+<p class="dl"><b>9.</b> That the allegations against the Applicant are general and omnibus, without any specific role attributed to him.</p>
+<p class="dl q"><b>10.</b> As held in <i>Kahkashan Kausar v. State of Bihar</i>, [2022] 1 SCR 558: &ldquo;false implication by way of general omnibus allegations&hellip; would result in misuse of the process of law.&rdquo;</p>
+<p class="dl"><b>11.</b> That the Applicant has cooperated with the inquiry&hellip;</p>
+</div>
+<div class="side"><div class="chip"><span class="dot live"></span>Quote verified</div><div class="chip"><span class="dot live"></span>BNS 85 &middot; in force</div><div class="chip g"><span class="dot"></span>1 fact to confirm</div><div class="chip"><span class="dot live"></span>Delhi HC format</div></div></div></div></div></div><div class="pane" id="t-collab"><div><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></div><h3>Collaborate</h3><p>Share a clean version with your client or a colleague. They read, confirm facts and comment in one place.</p><ul class="list"><li>Clients see only what you share</li><li>Comments tied to each paragraph</li><li>Every version kept</li></ul></div><div><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span class="mt">Anticipatory bail application &middot; Draft v3</span></div>
+<div class="body"><div class="doc">
+<p class="dh">IN THE COURT OF THE SESSIONS JUDGE, DELHI</p>
+<p class="dl"><b>9.</b> That the allegations against the Applicant are general and omnibus, without any specific role attributed to him.</p>
+<p class="dl q"><b>10.</b> As held in <i>Kahkashan Kausar v. State of Bihar</i>, [2022] 1 SCR 558: &ldquo;false implication by way of general omnibus allegations&hellip; would result in misuse of the process of law.&rdquo;</p>
+<p class="dl"><b>11.</b> That the Applicant has cooperated with the inquiry&hellip;</p>
+</div>
+<div class="side"><div class="chip"><span class="dot live"></span>Quote verified</div><div class="chip"><span class="dot live"></span>BNS 85 &middot; in force</div><div class="chip g"><span class="dot"></span>1 fact to confirm</div><div class="chip"><span class="dot live"></span>Delhi HC format</div></div></div></div></div></div><div class="pane" id="t-sign"><div><div class="ico gold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><h3>Sign &amp; file</h3><p>Pick your court&rsquo;s format, finalise and sign when the work is ready &mdash; within the authority your credentials give.</p><ul class="list"><li>Court-specific formats</li><li>Review and approval inside the firm</li><li>A record of who did what</li></ul></div><div><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span class="mt">Anticipatory bail application &middot; Draft v3</span></div>
+<div class="body"><div class="doc">
+<p class="dh">IN THE COURT OF THE SESSIONS JUDGE, DELHI</p>
+<p class="dl"><b>9.</b> That the allegations against the Applicant are general and omnibus, without any specific role attributed to him.</p>
+<p class="dl q"><b>10.</b> As held in <i>Kahkashan Kausar v. State of Bihar</i>, [2022] 1 SCR 558: &ldquo;false implication by way of general omnibus allegations&hellip; would result in misuse of the process of law.&rdquo;</p>
+<p class="dl"><b>11.</b> That the Applicant has cooperated with the inquiry&hellip;</p>
+</div>
+<div class="side"><div class="chip"><span class="dot live"></span>Quote verified</div><div class="chip"><span class="dot live"></span>BNS 85 &middot; in force</div><div class="chip g"><span class="dot"></span>1 fact to confirm</div><div class="chip"><span class="dot live"></span>Delhi HC format</div></div></div></div></div></div></div>
+</div></section>
+<section class="world"><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">Around the world</span><h2>One platform. Every country&rsquo;s own law.</h2>
+  <p class="lead">Law is local, so PleadGlobal is built country by country &mdash; each with its own statutes, case law, court formats and verification rules. India is open first.</p></div>
+  <div class="grid"><div class="card region reveal"><span class="status live"><span class="dot live"></span>Early access open</span><h3>India</h3><p>Indian law, courts and Bar Council verification. Our home market and first launch.</p><a class="more" href="early-access.html?region=India">Get early access &rarr;</a></div><div class="card region reveal"><span class="status"><span class="dot"></span>Join the waitlist</span><h3>Middle East</h3><p>UAE, Saudi Arabia, Qatar and the wider Gulf, home to a large South Asian legal community.</p><a class="more" href="early-access.html?region=Middle">Join the waitlist &rarr;</a></div><div class="card region reveal"><span class="status"><span class="dot"></span>Join the waitlist</span><h3>United Kingdom &amp; Europe</h3><p>Common-law roots shared with India make the UK a natural next step.</p><a class="more" href="early-access.html?region=United">Join the waitlist &rarr;</a></div><div class="card region reveal"><span class="status"><span class="dot"></span>Join the waitlist</span><h3>South &amp; Southeast Asia</h3><p>Bangladesh, Sri Lanka, Nepal, Singapore, Malaysia and more.</p><a class="more" href="early-access.html?region=South">Join the waitlist &rarr;</a></div><div class="card region reveal"><span class="status"><span class="dot"></span>Join the waitlist</span><h3>Africa</h3><p>Kenya, Nigeria, South Africa and other common-law jurisdictions.</p><a class="more" href="early-access.html?region=Africa">Join the waitlist &rarr;</a></div><div class="card region reveal"><span class="status"><span class="dot"></span>Join the waitlist</span><h3>North America &amp; Oceania</h3><p>United States, Canada, Australia and New Zealand.</p><a class="more" href="early-access.html?region=North">Join the waitlist &rarr;</a></div></div>
+  <p class="center" style="margin-top:28px"><a class="btn ghost" href="global.html">See our global plans</a></p>
+</div></section>
+<section><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">Who it&rsquo;s for</span><h2>Built for everyone in the matter.</h2></div>
+  <div class="grid" style="margin-top:44px">
+    <a class="card reveal" href="advocates.html"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a4 4 0 0 0 6 0L6 7zm12 0l-3 7a4 4 0 0 0 6 0l-3-7z"/></svg></div><h3>Advocates &rarr;</h3><p>More time for the law. Verified credentials. Clients who find you with confidence.</p></a>
+    <a class="card reveal" href="firms.html"><div class="ico gold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8h8v13M8 8h.01M8 12h.01M8 16h.01M16 12h.01M16 16h.01"/></svg></div><h3>Law firms &rarr;</h3><p>Your team, your matters and your clients &mdash; with roles and review built in.</p></a>
+    <a class="card reveal" href="clients.html"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></div><h3>Clients &rarr;</h3><p>Find a verified advocate, understand your matter, and stay informed.</p></a>
+  </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">How early access works</span><h2>Shaped by the profession, from day one.</h2></div>
+  <div class="steps" style="margin-top:44px">
+    <div class="step reveal" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)"><h3>Request access</h3><p>Tell us about your practice or firm in two minutes.</p></div>
+    <div class="step reveal" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)"><h3>Get verified</h3><p>We verify your credentials, so clients can trust every advocate on the platform.</p></div>
+    <div class="step reveal" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)"><h3>Build it with us</h3><p>Early members get first access and a direct line to the team.</p></div>
+  </div>
+</div></section>
+<section><div class="wrap"><div class="band reveal"><h2>Be among the first.</h2><p>Early access is open in India, with a waitlist for advocates and firms around the world.</p><div class="actions"><a class="btn gold" href="early-access.html">Get early access</a><a class="btn ghost" href="contact.html">Talk to us</a></div></div></div></section>
+
+</main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="index.html"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b1f4b"/><path d="M14 29V11h7.5a5.5 5.5 0 0 1 0 11H14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.5" cy="28" r="2.6" fill="#c99a3c"/></svg><span>Plead<b>Global</b></span></a>
+      <p style="margin-top:16px;max-width:330px;color:#aeb9d6">The trusted legal practice platform for advocates, law firms and the people they serve &mdash; built in India, for the world.</p>
+      <p style="margin-top:14px"><a href="mailto:info@pleadglobal.com">info@pleadglobal.com</a></p></div>
+    <div><h4>Product</h4><ul><li><a href="product.html">Platform</a></li><li><a href="security.html">Trust &amp; security</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="early-access.html">Early access</a></li></ul></div>
+    <div><h4>Solutions</h4><ul><li><a href="advocates.html">For advocates</a></li><li><a href="firms.html">For law firms</a></li><li><a href="clients.html">For clients</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="about.html">About &amp; vision</a></li><li><a href="global.html">Around the world</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li></ul></div>
+  </div>
+  <div class="base"><span>&copy; 2026 PleadGlobal. All rights reserved.</span><span>Nothing on this website is legal advice.</span></div>
+</div></footer>
+<script>
+const h=document.getElementById('top');addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>8),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.ddb').forEach(b=>b.onclick=e=>{e.stopPropagation();const li=b.parentElement,o=li.classList.contains('open');document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));if(!o)li.classList.add('open')});document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open')));
+document.querySelectorAll('.tour').forEach(t=>t.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{t.querySelectorAll('.tab,.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');t.querySelector('#t-'+b.dataset.t).classList.add('on')}));
+</script>
+</body>
+</html>

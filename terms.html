@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of use | PleadGlobal</title>
+<meta name="description" content="Terms of use for the PleadGlobal website.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pleadglobal.com/terms.html">
+<meta property="og:site_name" content="PleadGlobal">
+<meta property="og:title" content="Terms of use | PleadGlobal">
+<meta property="og:description" content="Terms of use for the PleadGlobal website.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pleadglobal.com/terms.html">
+<meta property="og:image" content="https://pleadglobal.com/og-image.png">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Terms of use | PleadGlobal">
+<meta name="twitter:description" content="Terms of use for the PleadGlobal website.">
+<meta name="twitter:image" content="https://pleadglobal.com/og-image.png">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module">// Live dotted-world globe (cobe, MIT licence). Markers: India (early access) and the waitlist regions.
+import createGlobe from 'https://cdn.jsdelivr.net/npm/cobe@0.6.3/+esm';
+
+const markers = [
+  { location: [20.59, 78.96], size: 0.1 },   // India
+  { location: [25.2, 55.27], size: 0.05 },   // UAE
+  { location: [24.71, 46.67], size: 0.04 },  // Saudi Arabia
+  { location: [51.5, -0.12], size: 0.05 },   // UK
+  { location: [48.85, 2.35], size: 0.04 },   // Europe
+  { location: [1.35, 103.82], size: 0.05 },  // Singapore
+  { location: [23.81, 90.41], size: 0.04 },  // Bangladesh
+  { location: [-1.29, 36.82], size: 0.05 },  // Kenya
+  { location: [6.52, 3.38], size: 0.04 },    // Nigeria
+  { location: [40.71, -74.0], size: 0.05 },  // USA
+  { location: [43.65, -79.38], size: 0.04 }, // Canada
+  { location: [-33.87, 151.21], size: 0.05 },// Australia
+];
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.querySelectorAll('canvas.cobe').forEach((canvas) => {
+  let phi = -1.25; // start with India facing the viewer
+  let width = canvas.offsetWidth;
+  const onResize = () => { width = canvas.offsetWidth; };
+  addEventListener('resize', onResize);
+  // drag to spin
+  let pointer = null, delta = 0;
+  canvas.addEventListener('pointerdown', (e) => { pointer = e.clientX - delta; canvas.style.cursor = 'grabbing'; });
+  addEventListener('pointerup', () => { pointer = null; canvas.style.cursor = 'grab'; });
+  addEventListener('pointermove', (e) => { if (pointer !== null) delta = e.clientX - pointer; });
+
+  const globe = createGlobe(canvas, {
+    devicePixelRatio: 2,
+    width: width * 2,
+    height: width * 2,
+    phi,
+    theta: 0.28,
+    dark: 1,
+    diffuse: 1.25,
+    mapSamples: 20000,
+    mapBrightness: 7,
+    mapBaseBrightness: 0.02,
+    baseColor: [0.13, 0.16, 0.24],
+    markerColor: [0.91, 0.78, 0.49],
+    glowColor: [0.55, 0.47, 0.3],
+    markers,
+    onRender: (state) => {
+      if (!reduce && pointer === null) phi += 0.0035;
+      state.phi = phi + delta / 200;
+      state.width = width * 2;
+      state.height = width * 2;
+    },
+  });
+  requestAnimationFrame(() => { canvas.style.opacity = '1'; });
+  canvas.addEventListener('webglcontextlost', () => globe.destroy());
+});
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "PleadGlobal", "url": "https://pleadglobal.com", "logo": "https://pleadglobal.com/icon.svg", "email": "info@pleadglobal.com", "description": "PleadGlobal builds a trusted legal practice platform for advocates, law firms and their clients, starting in India.", "areaServed": "Worldwide", "foundingLocation": "India"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "PleadGlobal", "url": "https://pleadglobal.com"}</script>
+</head>
+<body>
+<header class="top" id="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="PleadGlobal home"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b1f4b"/><path d="M14 29V11h7.5a5.5 5.5 0 0 1 0 11H14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.5" cy="28" r="2.6" fill="#c99a3c"/></svg><span>Plead<b>Global</b></span></a>
+  <nav aria-label="Main">
+    <ul class="links" id="links"><li><a href="index.html">Home</a></li><li class="dd"><button class="ddb" aria-haspopup="true">Product<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="product.html"><b>Platform</b><small>AI drafting, legal library, collaboration</small></a><a href="security.html"><b>Trust &amp; security</b><small>Privacy and data protection</small></a><a href="pricing.html"><b>Pricing</b><small>Plans for advocates and firms</small></a></div></li><li class="dd"><button class="ddb" aria-haspopup="true">Solutions<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="advocates.html"><b>For advocates</b><small>Independent practice</small></a><a href="firms.html"><b>For law firms</b><small>Teams, roles and review</small></a><a href="clients.html"><b>For clients</b><small>Find a verified advocate</small></a></div></li><li class="dd"><button class="ddb" aria-haspopup="true">Company<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="about.html"><b>About &amp; vision</b><small>Why we exist</small></a><a href="global.html"><b>Around the world</b><small>Countries and regions</small></a><a href="faq.html"><b>FAQ</b><small>Common questions</small></a><a href="contact.html"><b>Contact</b><small>Talk to the team</small></a></div></li><li class="m-only"><a href="early-access.html">Get early access</a></li></ul>
+    <a class="btn sm cta" href="early-access.html">Get early access</a>
+    <button class="menu" aria-label="Open menu" aria-controls="links" onclick="document.getElementById('links').classList.toggle('open')">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b1f4b" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </nav>
+</div></header>
+<main>
+
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Last updated: 28 November 2026</span><h1>Terms of use</h1></div></section>
+<section style="padding-top:10px"><div class="wrap prose">
+<p>By using this website you agree to these terms.</p>
+<h2>About this website</h2><p>This website gives information about PleadGlobal and lets you request early access or contact us. The PleadGlobal platform is in development and not yet publicly available.</p>
+<h2>No legal advice</h2><p>Nothing on this website is legal advice, and using it does not create an advocate&ndash;client relationship. For advice on your situation, consult a qualified advocate.</p>
+<h2>Intellectual property</h2><p>The content, name, logo, design and materials on this website belong to PleadGlobal. You may not copy, reproduce or use them without our written permission.</p>
+<h2>Accuracy</h2><p>We describe our plans in good faith. Features, pricing, timelines and availability may change.</p>
+<h2>Liability</h2><p>This website is provided &ldquo;as is&rdquo;. To the extent the law allows, we are not liable for any loss arising from its use.</p>
+<h2>Governing law</h2><p>These terms are governed by the laws of India.</p>
+<h2>Contact</h2><p><a href="mailto:info@pleadglobal.com">info@pleadglobal.com</a></p>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="index.html"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b1f4b"/><path d="M14 29V11h7.5a5.5 5.5 0 0 1 0 11H14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.5" cy="28" r="2.6" fill="#c99a3c"/></svg><span>Plead<b>Global</b></span></a>
+      <p style="margin-top:16px;max-width:330px;color:#aeb9d6">The trusted legal practice platform for advocates, law firms and the people they serve &mdash; built in India, for the world.</p>
+      <p style="margin-top:14px"><a href="mailto:info@pleadglobal.com">info@pleadglobal.com</a></p></div>
+    <div><h4>Product</h4><ul><li><a href="product.html">Platform</a></li><li><a href="security.html">Trust &amp; security</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="early-access.html">Early access</a></li></ul></div>
+    <div><h4>Solutions</h4><ul><li><a href="advocates.html">For advocates</a></li><li><a href="firms.html">For law firms</a></li><li><a href="clients.html">For clients</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="about.html">About &amp; vision</a></li><li><a href="global.html">Around the world</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li></ul></div>
+  </div>
+  <div class="base"><span>&copy; 2026 PleadGlobal. All rights reserved.</span><span>Nothing on this website is legal advice.</span></div>
+</div></footer>
+<script>
+const h=document.getElementById('top');addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>8),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.ddb').forEach(b=>b.onclick=e=>{e.stopPropagation();const li=b.parentElement,o=li.classList.contains('open');document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));if(!o)li.classList.add('open')});document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open')));
+document.querySelectorAll('.tour').forEach(t=>t.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{t.querySelectorAll('.tab,.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');t.querySelector('#t-'+b.dataset.t).classList.add('on')}));
+</script>
+</body>
+</html>
