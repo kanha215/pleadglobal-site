@@ -291,6 +291,7 @@ details.qa .law{font-size:14px;color:var(--muted);border-left:3px solid var(--go
 .states .st{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;background:rgba(74,222,128,.1);color:#5ee39a;font-weight:600;font-size:14px}
 .states .note{max-width:640px;margin:0 auto}
 .more-guides{margin-top:26px;font-size:14px;color:var(--muted);line-height:1.9}.more-guides b{color:#f3efe6}
+footer .social{margin-top:12px;display:flex;gap:16px}footer .social a{color:#aeb9d6}footer .social a:hover{color:var(--gold)}
 /* assistant */
 .pga-launch{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;padding:13px 20px 13px 16px;border:0;border-radius:999px;background:linear-gradient(135deg,#e8c77d,#c99a3c);color:#14110a;font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 14px 34px -10px rgba(232,199,125,.55)}
 .pga-launch:hover{filter:brightness(1.06)}
