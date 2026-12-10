@@ -23,7 +23,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=e5873f9f2a">
 <script type="module">// Live dotted-world globe (cobe, MIT licence). Markers: India (early access) and the waitlist regions.
 import createGlobe from 'https://cdn.jsdelivr.net/npm/cobe@0.6.3/+esm';
 
@@ -146,5 +146,6 @@ document.querySelectorAll('form[action*="formsubmit.co"]').forEach(f=>f.addEvent
 document.querySelectorAll('.ddb').forEach(b=>b.onclick=e=>{e.stopPropagation();const li=b.parentElement,o=li.classList.contains('open');document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));if(!o)li.classList.add('open')});document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open')));
 document.querySelectorAll('.tour').forEach(t=>t.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{t.querySelectorAll('.tab,.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');t.querySelector('#t-'+b.dataset.t).classList.add('on')}));
 </script>
+<script src="assistant.js?v=f73dc712f2" defer></script>
 </body>
 </html>
