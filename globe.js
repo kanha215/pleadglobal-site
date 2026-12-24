@@ -1,5 +1,5 @@
 // Live dotted-world globe (cobe, MIT licence). Markers: India (early access) and the waitlist regions.
-import createGlobe from 'https://cdn.jsdelivr.net/npm/cobe@0.6.3/+esm';
+import createGlobe from 'https://cdn.jsdelivr.net/npm/cobe@2.2.1/+esm';
 
 const markers = [
   { location: [20.59, 78.96], size: 0.1 },   // India
@@ -44,6 +44,7 @@ document.querySelectorAll('canvas.cobe').forEach((canvas) => {
     markerColor: [0.91, 0.78, 0.49],
     glowColor: [0.55, 0.47, 0.3],
     markers,
+    markerElevation: 0, // cobe 2 lifts markers off the surface by default; 0.6 drew them flat on it
     onRender: (state) => {
       if (!reduce && pointer === null) phi += 0.0035;
       state.phi = phi + delta / 200;
