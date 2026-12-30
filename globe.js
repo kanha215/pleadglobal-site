@@ -18,21 +18,18 @@ const markers = [
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// cobe 2 has no animation loop of its own (no onRender, 30 Dec 2026): this page turns the globe by calling update()
+// every frame, only while the globe is on screen and the tab is visible. Drag (mouse or finger) spins it by hand.
 document.querySelectorAll('canvas.cobe').forEach((canvas) => {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
   let phi = -1.25; // start with India facing the viewer
-  let width = canvas.offsetWidth;
-  const onResize = () => { width = canvas.offsetWidth; };
-  addEventListener('resize', onResize);
-  // drag to spin
-  let pointer = null, delta = 0;
-  canvas.addEventListener('pointerdown', (e) => { pointer = e.clientX - delta; canvas.style.cursor = 'grabbing'; });
-  addEventListener('pointerup', () => { pointer = null; canvas.style.cursor = 'grab'; });
-  addEventListener('pointermove', (e) => { if (pointer !== null) delta = e.clientX - pointer; });
+  let width = canvas.offsetWidth || 400;
+  let pointer = null, delta = 0, visible = true, frame = 0;
 
   const globe = createGlobe(canvas, {
-    devicePixelRatio: 2,
-    width: width * 2,
-    height: width * 2,
+    devicePixelRatio: dpr,
+    width,
+    height: width,
     phi,
     theta: 0.28,
     dark: 1,
@@ -44,14 +41,36 @@ document.querySelectorAll('canvas.cobe').forEach((canvas) => {
     markerColor: [0.91, 0.78, 0.49],
     glowColor: [0.55, 0.47, 0.3],
     markers,
-    markerElevation: 0, // cobe 2 lifts markers off the surface by default; 0.6 drew them flat on it
-    onRender: (state) => {
-      if (!reduce && pointer === null) phi += 0.0035;
-      state.phi = phi + delta / 200;
-      state.width = width * 2;
-      state.height = width * 2;
-    },
+    markerElevation: 0, // cobe 2 lifts markers off the surface by default; 0 draws them flat on it
   });
+
+  const draw = () => {
+    frame = 0;
+    if (!visible || document.hidden) return;
+    if (!reduce && pointer === null) phi += 0.0035;
+    globe.update({ phi: phi + delta / 200 });
+    frame = requestAnimationFrame(draw);
+  };
+  const start = () => { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw); };
+
+  // Size follows the layout (phone rotation, window resize).
+  new ResizeObserver(() => {
+    const w = canvas.offsetWidth;
+    if (w && w !== width) { width = w; globe.update({ width, height: width }); }
+  }).observe(canvas);
+  // Pause when scrolled away or the tab is hidden: no work, no battery drain.
+  new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; start(); }).observe(canvas);
+  document.addEventListener('visibilitychange', start);
+
+  // Drag to spin. Vertical swipes still scroll the page on phones (touch-action: pan-y).
+  canvas.style.touchAction = 'pan-y';
+  canvas.addEventListener('pointerdown', (e) => { pointer = e.clientX - delta; canvas.style.cursor = 'grabbing'; start(); });
+  const release = () => { pointer = null; canvas.style.cursor = 'grab'; };
+  addEventListener('pointerup', release);
+  addEventListener('pointercancel', release);
+  addEventListener('pointermove', (e) => { if (pointer !== null) delta = e.clientX - pointer; });
+
   requestAnimationFrame(() => { canvas.style.opacity = '1'; });
-  canvas.addEventListener('webglcontextlost', () => globe.destroy());
+  canvas.addEventListener('webglcontextlost', () => { cancelAnimationFrame(frame); globe.destroy(); });
+  start();
 });
