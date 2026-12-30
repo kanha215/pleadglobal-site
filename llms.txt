@@ -1,0 +1,32 @@
+# PleadGlobal (Nyaya)
+
+> PleadGlobal makes Nyaya, a legal practice platform for advocates, law firms and their clients. It is live in India
+> and takes early-access requests worldwide. It is a technology platform, not a law firm, and gives no legal advice.
+
+## What it does
+- Matter management for advocates and firms: matters, hearings, orders, limitation dates and CNR case status from Indian courts.
+- Case handover between advocates and firms: NOC, the new vakalatnama or appearance, and court leave tracked step by step; history shared with incoming counsel only on fenced terms; conflict checks only after the client consents.
+- AI drafting grounded in Indian law, from a library of Central and State Acts, rules and Supreme Court and High Court judgments; the advocate reviews every draft.
+- A client portal and app (web and Android): clients follow their case and talk to their advocate.
+- Firms work as a team with roles and internal review; PleadGlobal's admins see metadata only, never case files.
+
+## Where
+- Live in India, State by State: Uttar Pradesh, Delhi, Haryana, Punjab, Maharashtra, Karnataka, Uttarakhand, Madhya Pradesh, Telangana.
+- Outside India: early access for lawyers and firms; firms abroad with cases in Indian courts can use it today.
+
+## Pricing (monthly; quarterly saves 10%, yearly saves 20%)
+- Free (India): verified profile, client connections, legal library search and 2 whole AI drafts a day.
+- Solo: For an independent advocate or solicitor. India: Rs 999 a month (Rs 9,599 a year), plus GST. Outside India: US$33 a month (US$317 a year).
+- Firm: For firms and chambers working as a team (2-10 people). India: Rs 1,499 a month per user (Rs 14,399 a year), plus GST. Outside India: US$49 a month per user (US$470 a year).
+- Panel: For larger firms and multi-team practices (10+ people). India: Rs 2,499 a month per user (Rs 23,999 a year), plus GST. Outside India: US$79 a month per user (US$759 a year).
+
+## Pages
+- [Product](https://pleadglobal.com/product.html)
+- [Pricing](https://pleadglobal.com/pricing.html)
+- [For advocates](https://pleadglobal.com/advocates.html)
+- [For law firms](https://pleadglobal.com/firms.html)
+- [For clients](https://pleadglobal.com/clients.html)
+- [Around the world](https://pleadglobal.com/global.html)
+- [Trust and security](https://pleadglobal.com/security.html)
+- [FAQ](https://pleadglobal.com/faq.html)
+- [Contact](https://pleadglobal.com/contact.html)
