@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PleadGlobal: software de redação jurídica com IA para advogados e escritórios de advocacia</title>
+<meta name="description" content="PleadGlobal (Plead Global) é um software de redação jurídica com IA e de gestão da prática para advogados e escritórios de advocacia do mundo todo, já disponível na Índia: redija petições, requerimentos e notificações extrajudiciais mais rápido, pesquise leis e decisões e trabalhe com os clientes. Comece grátis na Índia; acesso antecipado no mundo todo.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pleadglobal.com/pt/">
+<link rel="alternate" hreflang="en" href="https://pleadglobal.com/">
+<link rel="alternate" hreflang="es" href="https://pleadglobal.com/es/">
+<link rel="alternate" hreflang="fr" href="https://pleadglobal.com/fr/">
+<link rel="alternate" hreflang="pt" href="https://pleadglobal.com/pt/">
+<link rel="alternate" hreflang="x-default" href="https://pleadglobal.com/">
+<meta name="keywords" content="legal drafting software, AI legal drafting, AI for lawyers, legal tech, AI legal assistant, legal document drafting, attorney software, solicitor software, legal AI worldwide, PleadGlobal, Plead Global, Nyaya">
+<meta property="og:site_name" content="PleadGlobal">
+<meta property="og:title" content="PleadGlobal: software de redação jurídica com IA para advogados e escritórios de advocacia">
+<meta property="og:description" content="PleadGlobal (Plead Global) é um software de redação jurídica com IA e de gestão da prática para advogados e escritórios de advocacia do mundo todo, já disponível na Índia: redija petições, requerimentos e notificações extrajudiciais mais rápido, pesquise leis e decisões e trabalhe com os clientes. Comece grátis na Índia; acesso antecipado no mundo todo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pleadglobal.com/pt/">
+<meta property="og:image" content="https://pleadglobal.com/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PleadGlobal: software de redação jurídica com IA para advogados e escritórios de advocacia">
+<meta name="twitter:description" content="PleadGlobal (Plead Global) é um software de redação jurídica com IA e de gestão da prática para advogados e escritórios de advocacia do mundo todo, já disponível na Índia: redija petições, requerimentos e notificações extrajudiciais mais rápido, pesquise leis e decisões e trabalhe com os clientes. Comece grátis na Índia; acesso antecipado no mundo todo.">
+<meta name="twitter:image" content="https://pleadglobal.com/og-home.png">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=cf5ed64e7e">
+<script type="module">// Live dotted-world globe (cobe, MIT licence). Markers: India (early access) and the waitlist regions.
+import createGlobe from 'https://cdn.jsdelivr.net/npm/cobe@2.2.1/+esm';
+
+const markers = [
+  { location: [20.59, 78.96], size: 0.1 },   // India
+  { location: [25.2, 55.27], size: 0.05 },   // UAE
+  { location: [24.71, 46.67], size: 0.04 },  // Saudi Arabia
+  { location: [51.5, -0.12], size: 0.05 },   // UK
+  { location: [48.85, 2.35], size: 0.04 },   // Europe
+  { location: [1.35, 103.82], size: 0.05 },  // Singapore
+  { location: [23.81, 90.41], size: 0.04 },  // Bangladesh
+  { location: [-1.29, 36.82], size: 0.05 },  // Kenya
+  { location: [6.52, 3.38], size: 0.04 },    // Nigeria
+  { location: [40.71, -74.0], size: 0.05 },  // USA
+  { location: [43.65, -79.38], size: 0.04 }, // Canada
+  { location: [-33.87, 151.21], size: 0.05 },// Australia
+];
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// cobe 2 has no animation loop of its own (no onRender, 30 Dec 2026): this page turns the globe by calling update()
+// every frame, only while the globe is on screen and the tab is visible. Drag (mouse or finger) spins it by hand.
+document.querySelectorAll('canvas.cobe').forEach((canvas) => {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let phi = -1.25; // start with India facing the viewer
+  let width = canvas.offsetWidth || 400;
+  let pointer = null, delta = 0, visible = true, frame = 0;
+
+  const globe = createGlobe(canvas, {
+    devicePixelRatio: dpr,
+    width,
+    height: width,
+    phi,
+    theta: 0.28,
+    dark: 1,
+    diffuse: 1.25,
+    mapSamples: 20000,
+    mapBrightness: 7,
+    mapBaseBrightness: 0.02,
+    baseColor: [0.13, 0.16, 0.24],
+    markerColor: [0.91, 0.78, 0.49],
+    glowColor: [0.55, 0.47, 0.3],
+    markers,
+    markerElevation: 0, // cobe 2 lifts markers off the surface by default; 0 draws them flat on it
+  });
+
+  const draw = () => {
+    frame = 0;
+    if (!visible || document.hidden) return;
+    if (!reduce && pointer === null) phi += 0.0035;
+    globe.update({ phi: phi + delta / 200 });
+    frame = requestAnimationFrame(draw);
+  };
+  const start = () => { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw); };
+
+  // Size follows the layout (phone rotation, window resize).
+  new ResizeObserver(() => {
+    const w = canvas.offsetWidth;
+    if (w && w !== width) { width = w; globe.update({ width, height: width }); }
+  }).observe(canvas);
+  // Pause when scrolled away or the tab is hidden: no work, no battery drain.
+  new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; start(); }).observe(canvas);
+  document.addEventListener('visibilitychange', start);
+
+  // Drag to spin. Vertical swipes still scroll the page on phones (touch-action: pan-y).
+  canvas.style.touchAction = 'pan-y';
+  canvas.addEventListener('pointerdown', (e) => { pointer = e.clientX - delta; canvas.style.cursor = 'grabbing'; start(); });
+  const release = () => { pointer = null; canvas.style.cursor = 'grab'; };
+  addEventListener('pointerup', release);
+  addEventListener('pointercancel', release);
+  addEventListener('pointermove', (e) => { if (pointer !== null) delta = e.clientX - pointer; });
+
+  requestAnimationFrame(() => { canvas.style.opacity = '1'; });
+  canvas.addEventListener('webglcontextlost', () => { cancelAnimationFrame(frame); globe.destroy(); });
+  start();
+});
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "PleadGlobal", "alternateName": ["Plead Global", "Pleadglobal"], "brand": {"@type": "Brand", "name": "Nyaya"}, "url": "https://pleadglobal.com", "logo": "https://pleadglobal.com/icon.svg", "sameAs": ["https://www.instagram.com/pleadglobal/"], "knowsAbout": ["Legal drafting", "Legal research", "Law firm software", "Legal technology", "AI for lawyers"], "email": "info@pleadglobal.com", "description": "PleadGlobal builds Nyaya, a legal practice platform for advocates, law firms and their clients. Live in India, early access worldwide.", "areaServed": "Worldwide", "foundingLocation": "India"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "PleadGlobal", "alternateName": ["Plead Global", "Pleadglobal"], "url": "https://pleadglobal.com", "inLanguage": "en"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://pleadglobal.com/#nyaya", "name": "Nyaya", "alternateName": "Nyaya by PleadGlobal", "url": "https://pleadglobal.com/product.html", "applicationCategory": "BusinessApplication", "audience": {"@type": "Audience", "audienceType": "People who need legal help, lawyers, advocates and law firms"}, "operatingSystem": "Web, Android", "description": "Nyaya, by PleadGlobal: legal help for people and a practice platform for advocates and law firms, live in India, with AI drafting support and a library of Indian Acts, rules and court judgments.", "featureList": ["Plain-language answers to legal questions under each State's law", "Verified advocates with fees shown upfront", "Consultations, cases and shared papers", "AI drafting grounded in Indian law, with checks", "Legal library of Acts, rules, Supreme Court and High Court judgments", "Court-specific document formats", "Law firm roles, review and signing", "Client screens in eight Indian languages"], "publisher": {"@type": "Organization", "name": "PleadGlobal"}}</script>
+<style>a[hreflang="en"]:not([data-lang-link])::after{content:"EN";margin-left:.45em;padding:1px 4px;border:1px solid currentColor;border-radius:4px;font:700 10px/1.2 Inter,sans-serif;letter-spacing:.06em;opacity:.6;vertical-align:middle;display:inline-block}</style></head>
+<body>
+<header class="top" id="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Página inicial da PleadGlobal"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b1f4b"/><path d="M14 29V11h7.5a5.5 5.5 0 0 1 0 11H14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.5" cy="28" r="2.6" fill="#c99a3c"/></svg><span>Plead<b>Global</b></span></a>
+  <nav aria-label="Principal">
+    <ul class="links" id="links"><li><a href="index.html" class=active>Início</a></li><li class="dd"><button class="ddb" aria-haspopup="true">Produto<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="product.html"><b>Nyaya</b><small>Nosso produto: ajuda e trabalho jurídico</small></a><a href="../security.html" hreflang="en"><b>Confiança e segurança</b><small>Privacidade e proteção de dados</small></a><a href="pricing.html"><b>Preços</b><small>Planos para advogados e escritórios</small></a></div></li><li class="dd"><button class="ddb" aria-haspopup="true">Soluções<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="advocates.html"><b>Para advogados</b><small>Advocacia autônoma</small></a><a href="firms.html"><b>Para escritórios</b><small>Equipes, funções e revisão</small></a><a href="clients.html"><b>Para clientes</b><small>Encontre um advogado verificado</small></a></div></li><li class="dd"><button class="ddb" aria-haspopup="true">Empresa<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="../about.html" hreflang="en"><b>Sobre e visão</b><small>Por que existimos</small></a><a href="global.html"><b>No mundo todo</b><small>Países e regiões</small></a><a href="faq.html"><b>Perguntas frequentes</b><small>Dúvidas comuns</small></a><a href="../contact.html" hreflang="en"><b>Contato</b><small>Fale com a equipe</small></a></div></li><li class="m-only"><a href="https://app.pleadglobal.com/register?as=advocate" rel="noopener">Comece grátis</a></li></ul>
+    <a class="btn sm ghost login" href="https://app.pleadglobal.com/login" rel="noopener">Entrar</a> <a class="btn sm cta" href="https://app.pleadglobal.com/register?as=advocate" rel="noopener">Comece grátis</a>
+    <button class="menu" aria-label="Abrir menu" aria-controls="links" onclick="document.getElementById('links').classList.toggle('open')">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b1f4b" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </nav>
+</div></header>
+<main>
+
+<section class="hero home"><div class="wrap">
+  <div class="hgrid">
+    <div class="stats l"><div><b>6</b><span>regiões nos planos</span></div><div><b>3</b><span>lados, uma plataforma</span></div></div>
+    <div class="hcenter"><span class="badge"><span class="dot live"></span>Disponível na Índia &middot; acesso antecipado no mundo</span>
+      <h1>Redija <em class="shine">mais rápido</em> do que<br>a audiência é marcada.</h1>
+      <p class="lead">Apoio de IA à redação, fundamentado na lei, uma biblioteca de leis e decisões e um só lugar de confiança para advogados, escritórios e seus clientes.</p>
+      <div class="actions" style="justify-content:center"><a class="btn" href="https://app.pleadglobal.com/register?as=advocate" rel="noopener">Comece grátis</a><a class="btn ghost" href="../contact.html" hreflang="en">Agendar demonstração</a></div>
+      <p class="note hero-note">Grátis para começar para advogados na Índia. Fora da Índia? <a href="../early-access.html" hreflang="en">Peça acesso antecipado</a></p></div>
+    <div class="stats r"><div><b>100%</b><span>citações da fonte</span></div><div><b>1</b><span>biblioteca jurídica por país</span></div></div>
+  </div>
+  <div class="home-globe"><div class="globe live" aria-hidden="true"><canvas class="cobe"></canvas>
+<div class="g-tag t1"><span class="dot live"></span>Índia &middot; Disponível</div><div class="g-tag t2"><span class="dot live"></span>Oriente Médio &middot; Pedidos abertos</div><div class="g-tag t3"><span class="dot live"></span>Reino Unido e Europa &middot; Pedidos abertos</div></div></div>
+  <div class="panels">
+    <div class="panel"><div class="ph"><span class="dot live"></span>Assistente de redação</div>
+      <div class="pl"><span>Fundamento 1 &middot; acusações genéricas</span><em class="ok">Citado</em></div>
+      <div class="pl"><span>Fundamento 2 &middot; FIR após notificação</span><em class="wa">Conferir</em></div>
+      <div class="pl"><span>Fundamento 3 &middot; cooperação</span><em class="ok">Pronto</em></div>
+      <div class="pl"><span>Referências conferidas</span><em class="ok">4 / 4</em></div></div>
+    <div class="panel"><div class="ph"><span class="dot live"></span>Biblioteca jurídica</div>
+      <div class="big">Local<small>lei e tribunais, por país</small></div>
+      <div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:80%"></i><i style="height:58%"></i><i style="height:92%"></i><i style="height:70%"></i></div>
+      <div class="pl" style="border:0"><span>Lei antiga &harr; nova</span><em class="ok">Ativo</em></div></div>
+    <div class="panel"><div class="ph"><span class="dot live"></span>Linha do tempo do caso</div>
+      <div class="tl"><span class="on"></span><div><b>Consulta aceita</b><small>Cliente &middot; advogado verificado</small></div></div>
+      <div class="tl"><span class="on"></span><div><b>Minuta enviada ao cliente</b><small>2 comentários</small></div></div>
+      <div class="tl"><span class="on g"></span><div><b>Enviado para assinatura</b><small>Advogado sênior</small></div></div>
+      <div class="tl"><span></span><div><b>Assinado e protocolado</b><small>Formato do tribunal aplicado</small></div></div></div>
+  </div>
+</div></section>
+<div class="ticker" aria-hidden="true"><div class="track"><span>Fiança e defesa criminal</span><span>Divórcio e família</span><span>Imóveis e terras</span><span>Fraude cibernética</span><span>Direito do consumidor</span><span>Cheque sem fundo</span><span>Locação e aluguel</span><span>Empresas e contratos</span><span>Trabalho e serviço público</span><span>Writs e constitucional</span><span>Arbitragem</span><span>Testamentos e sucessão</span><span>Acidentes de trânsito</span><span>Propriedade intelectual</span><span>Fiança e defesa criminal</span><span>Divórcio e família</span><span>Imóveis e terras</span><span>Fraude cibernética</span><span>Direito do consumidor</span><span>Cheque sem fundo</span><span>Locação e aluguel</span><span>Empresas e contratos</span><span>Trabalho e serviço público</span><span>Writs e constitucional</span><span>Arbitragem</span><span>Testamentos e sucessão</span><span>Acidentes de trânsito</span><span>Propriedade intelectual</span></div></div>
+<section style="padding:46px 0"><div class="wrap"><div class="comply reveal"><span class="ct">Projetado para as leis de proteção de dados do mundo</span> <span class="law">GDPR <small>UE</small></span><span class="law">UK GDPR</span><span class="law">DPDP Act 2023 <small>Índia</small></span><span class="law">PDPL <small>Emirados e Arábia Saudita</small></span><span class="law">PDPA <small>Singapura</small></span><span class="law">POPIA <small>África do Sul</small></span></div></div></section>
+<section><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">Por que a PleadGlobal</span><h2>O sistema jurídico é feito de pessoas.<br>As ferramentas delas não acompanharam.</h2>
+  <p class="lead">Os advogados perdem horas com tarefas que os afastam dos clientes. Quem tem um problema jurídico muitas vezes não sabe por onde começar nem em quem confiar. Todos merecem algo melhor.</p></div>
+  <div class="grid" style="margin-top:44px">
+    <div class="card reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a4 4 0 0 0 6 0L6 7zm12 0l-3 7a4 4 0 0 0 6 0l-3-7z"/></svg></div><h3>Feito para advogados</h3><p>Pensado em torno de como os advogados na Índia realmente trabalham &mdash; seus tribunais, seus documentos, seu dia a dia.</p></div>
+    <div class="card reveal"><div class="ico gold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Confiança verificada</h3><p>Todo advogado é verificado antes de atuar na plataforma e age somente dentro dos poderes que tem.</p></div>
+    <div class="card reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.6.2 4.6 2 5.3 5.4"/></svg></div><h3>Mais clareza para os clientes</h3><p>Linguagem simples, expectativas honestas e o advogado certo para o caso &mdash; sem adivinhação.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap split" style="align-items:center">
+  <div class="reveal"><span class="eyebrow">Uma só plataforma</span><h2>Tudo o que envolve um caso, em um só lugar de confiança.</h2>
+  <p class="lead" style="margin-bottom:0">Da primeira conversa com o cliente ao documento final assinado &mdash; a PleadGlobal reúne o trabalho de um caso, para advogados que atuam sozinhos ou em escritório.</p>
+  <ul class="list"><li>Apoio de IA à redação, fundamentado na lei indiana</li><li>Uma biblioteca pesquisável de leis, regulamentos e decisões</li><li>Respostas imediatas, em linguagem simples, para quem tem uma dúvida jurídica</li><li>Conecte-se com os clientes certos, com segurança</li><li>Prepare documentos no formato exigido pelo seu tribunal</li><li>Colabore com o seu cliente e a sua equipe</li><li>Revise, aprove e assine com segurança</li></ul>
+  <div class="actions" style="margin-top:26px"><a class="btn" href="product.html">Conheça a Nyaya</a></div></div>
+  <div class="grid two reveal">
+    <div class="card reveal"><div class="ico gold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 15l1.5-6h3L15 15M9.8 12.5h4.4M2 9h3M2 15h3M19 9h3M19 15h3M9 2v3M15 2v3M9 19v3M15 19v3"/></svg></div><h3>Apoio de IA à redação</h3><p>Redija mais rápido, com base na lei.</p></div><div class="card reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></svg></div><h3>Biblioteca jurídica</h3><p>Leis, regulamentos e decisões, pesquisáveis.</p></div>
+    <div class="card reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><h3>Revisão e assinatura</h3><p>Aprovações claras, sempre.</p></div><div class="card reveal"><div class="ico gold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Privado</h3><p>Dados dos clientes protegidos por padrão.</p></div>
+  </div>
+</div></section>
+
+
+<section><div class="wrap split" style="align-items:center">
+  <div class="reveal"><span class="eyebrow">Apoio de IA à redação</span><h2>Redija em minutos o que antes levava horas &mdash; com a lei por trás de cada linha.</h2>
+  <p class="lead" style="margin-bottom:0">Descreva o que você precisa, e o assistente de redação prepara o texto a partir dos fatos do seu caso e da lei aplicável. Você revisa, edita e decide.</p>
+  <ul class="list"><li>Fundamentos e parágrafos redigidos a partir dos dispositivos e precedentes pertinentes</li><li>Citações copiadas palavra por palavra da fonte &mdash; nunca inventadas</li><li>Referências conferidas com a biblioteca, com avisos para você revisar</li><li>Primeiro a lei em vigor (BNS, BNSS, BSA), com a lei anterior onde for relevante</li><li>Os dados do seu cliente continuam privados</li></ul></div>
+  <div class="card reveal"><div class="ico gold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 15l1.5-6h3L15 15M9.8 12.5h4.4M2 9h3M2 15h3M19 9h3M19 15h3M9 2v3M15 2v3M9 19v3M15 19v3"/></svg></div><h3>O advogado continua no comando</h3><p>O assistente sugere; você decide. Nada entra na sua minuta sem que você insira, e tudo o que ele não conseguiu verificar fica sinalizado para você conferir.</p><div style="margin-top:20px"><a class="btn" href="product.html#ai">Como funciona</a></div></div>
+</div></section>
+<section class="alt"><div class="wrap split" style="align-items:center">
+  <div class="card reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></svg></div><h3>Pesquise do jeito que você pensa</h3><p>Pergunte com palavras simples &mdash; &ldquo;fiança quando a denúncia atrasa&rdquo; &mdash; e encontre os artigos e as decisões certos, não apenas coincidências de palavras-chave.</p></div>
+  <div class="reveal"><span class="eyebrow">Biblioteca jurídica</span><h2>Legislação e jurisprudência indianas em uma só biblioteca pesquisável.</h2>
+  <p class="lead" style="margin-bottom:0">Leis centrais e estaduais, regulamentos e decisões da Suprema Corte e dos Tribunais Superiores (High Courts) &mdash; pesquisáveis pelo sentido e ligados direto às suas minutas.</p>
+  <ul class="list"><li>Leis centrais e estaduais, artigo por artigo, com os regulamentos</li><li>Decisões da Suprema Corte com ementas e teses</li><li>Decisões dos Tribunais Superiores (High Courts), filtradas pelo seu Estado</li><li>Correspondência entre as leis penais antigas e novas (IPC &harr; BNS, CrPC &harr; BNSS)</li><li>Insira um dispositivo ou uma citação na sua minuta com um clique</li></ul></div>
+</div></section>
+<section><div class="wrap split" style="align-items:center">
+  <div class="reveal"><span class="eyebrow">Para quem tem uma dúvida jurídica</span><h2>Uma primeira resposta clara em minutos &mdash; depois, o advogado certo.</h2>
+  <p class="lead" style="margin-bottom:0">Descreva o problema com suas próprias palavras, em inglês ou hindi. A PleadGlobal responde com base na mesma biblioteca jurídica, segundo a lei do seu Estado, e diz claramente quando é hora de falar com um advogado.</p>
+  <ul class="list"><li>As perguntas mais frequentes, em 11 áreas do direito, prontas para tocar</li><li>O que fazer em seguida, com sugestões de novas perguntas</li><li>A lei do seu Estado, definido pela sua localização no seu próprio aparelho &mdash; ou escolhido por você</li><li>Privado para você</li><li>Depois, um advogado verificado, com o preço de cada serviço informado de antemão</li></ul></div>
+  <div class="card reveal"><div class="ico gold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></div><h3>Informação, não uma sentença</h3><p>A resposta imediata explica a lei e os próximos passos usuais. A orientação sobre o seu caso vem do seu advogado &mdash; e a resposta diz quando falar com um.</p><div style="margin-top:20px"><a class="btn" href="clients.html">Para clientes</a></div></div>
+</div></section>
+<section class="alt"><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">Conheça o produto</span><h2>Da primeira minuta à assinatura final.</h2><p class="lead">Veja como o trabalho de um caso flui na PleadGlobal.</p></div>
+  <div class="tour reveal"><div class="tabs" role="tablist"><button class="tab on" data-t="draft">Redigir</button><button class="tab" data-t="research">Pesquisar</button><button class="tab" data-t="collab">Colaborar</button><button class="tab" data-t="sign">Assinar e protocolar</button></div><div class="pane on" id="t-draft"><div><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 15l1.5-6h3L15 15M9.8 12.5h4.4M2 9h3M2 15h3M19 9h3M19 15h3M9 2v3M15 2v3M9 19v3M15 19v3"/></svg></div><h3>Redigir</h3><p>Descreva o que você precisa. O assistente redige fundamentos e parágrafos a partir dos seus fatos e da lei, citando as fontes palavra por palavra.</p><ul class="list"><li>Fundamentos redigidos a partir dos dispositivos pertinentes</li><li>Citações exatas, nas palavras do próprio tribunal</li><li>Itens não verificados sinalizados para você</li></ul></div><div><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span class="mt">Pedido de fiança antecipada &middot; Minuta v3</span></div>
+<div class="body"><div class="doc">
+<p class="dh">NO TRIBUNAL DO JUIZ DE SESSÕES, DELHI</p>
+<p class="dl"><b>9.</b> Que as acusações contra o Requerente são genéricas e indiscriminadas, sem atribuir a ele nenhuma conduta específica.</p>
+<p class="dl q"><b>10.</b> Conforme decidido em <i>Kahkashan Kausar v. State of Bihar</i>, [2022] 1 SCR 558: &ldquo;false implication by way of general omnibus allegations&hellip; would result in misuse of the process of law.&rdquo;</p>
+<p class="dl"><b>11.</b> Que o Requerente cooperou com a investigação&hellip;</p>
+</div>
+<div class="side"><div class="chip"><span class="dot live"></span>Citação verificada</div><div class="chip"><span class="dot live"></span>BNS 85 &middot; em vigor</div><div class="chip g"><span class="dot"></span>1 fato a confirmar</div><div class="chip"><span class="dot live"></span>Formato do Delhi HC</div></div></div></div></div></div><div class="pane" id="t-research"><div><div class="ico gold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></svg></div><h3>Pesquisar</h3><p>Pergunte com palavras simples e encontre os artigos e decisões que importam, filtrados pelo Estado do seu tribunal.</p><ul class="list"><li>Leis, regulamentos e decisões em uma só busca</li><li>Busca pelo sentido, não só por palavras-chave</li><li>Insira na sua minuta com um clique</li></ul></div><div><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span class="mt">Pedido de fiança antecipada &middot; Minuta v3</span></div>
+<div class="body"><div class="doc">
+<p class="dh">NO TRIBUNAL DO JUIZ DE SESSÕES, DELHI</p>
+<p class="dl"><b>9.</b> Que as acusações contra o Requerente são genéricas e indiscriminadas, sem atribuir a ele nenhuma conduta específica.</p>
+<p class="dl q"><b>10.</b> Conforme decidido em <i>Kahkashan Kausar v. State of Bihar</i>, [2022] 1 SCR 558: &ldquo;false implication by way of general omnibus allegations&hellip; would result in misuse of the process of law.&rdquo;</p>
+<p class="dl"><b>11.</b> Que o Requerente cooperou com a investigação&hellip;</p>
+</div>
+<div class="side"><div class="chip"><span class="dot live"></span>Citação verificada</div><div class="chip"><span class="dot live"></span>BNS 85 &middot; em vigor</div><div class="chip g"><span class="dot"></span>1 fato a confirmar</div><div class="chip"><span class="dot live"></span>Formato do Delhi HC</div></div></div></div></div></div><div class="pane" id="t-collab"><div><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></div><h3>Colaborar</h3><p>Compartilhe uma versão limpa com seu cliente ou um colega. Eles leem, confirmam os fatos e comentam em um só lugar.</p><ul class="list"><li>Os clientes veem apenas o que você compartilha</li><li>Comentários ligados a cada parágrafo</li><li>Todas as versões guardadas</li></ul></div><div><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span class="mt">Pedido de fiança antecipada &middot; Minuta v3</span></div>
+<div class="body"><div class="doc">
+<p class="dh">NO TRIBUNAL DO JUIZ DE SESSÕES, DELHI</p>
+<p class="dl"><b>9.</b> Que as acusações contra o Requerente são genéricas e indiscriminadas, sem atribuir a ele nenhuma conduta específica.</p>
+<p class="dl q"><b>10.</b> Conforme decidido em <i>Kahkashan Kausar v. State of Bihar</i>, [2022] 1 SCR 558: &ldquo;false implication by way of general omnibus allegations&hellip; would result in misuse of the process of law.&rdquo;</p>
+<p class="dl"><b>11.</b> Que o Requerente cooperou com a investigação&hellip;</p>
+</div>
+<div class="side"><div class="chip"><span class="dot live"></span>Citação verificada</div><div class="chip"><span class="dot live"></span>BNS 85 &middot; em vigor</div><div class="chip g"><span class="dot"></span>1 fato a confirmar</div><div class="chip"><span class="dot live"></span>Formato do Delhi HC</div></div></div></div></div></div><div class="pane" id="t-sign"><div><div class="ico gold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><h3>Assinar e protocolar</h3><p>Escolha o formato do seu tribunal, finalize e assine quando o trabalho estiver pronto &mdash; dentro dos poderes que suas credenciais conferem.</p><ul class="list"><li>Formatos específicos de cada tribunal</li><li>Revisão e aprovação dentro do escritório</li><li>Um registro de quem fez o quê</li></ul></div><div><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span class="mt">Pedido de fiança antecipada &middot; Minuta v3</span></div>
+<div class="body"><div class="doc">
+<p class="dh">NO TRIBUNAL DO JUIZ DE SESSÕES, DELHI</p>
+<p class="dl"><b>9.</b> Que as acusações contra o Requerente são genéricas e indiscriminadas, sem atribuir a ele nenhuma conduta específica.</p>
+<p class="dl q"><b>10.</b> Conforme decidido em <i>Kahkashan Kausar v. State of Bihar</i>, [2022] 1 SCR 558: &ldquo;false implication by way of general omnibus allegations&hellip; would result in misuse of the process of law.&rdquo;</p>
+<p class="dl"><b>11.</b> Que o Requerente cooperou com a investigação&hellip;</p>
+</div>
+<div class="side"><div class="chip"><span class="dot live"></span>Citação verificada</div><div class="chip"><span class="dot live"></span>BNS 85 &middot; em vigor</div><div class="chip g"><span class="dot"></span>1 fato a confirmar</div><div class="chip"><span class="dot live"></span>Formato do Delhi HC</div></div></div></div></div></div></div>
+</div></section>
+<section class="world"><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">No mundo todo</span><h2>Uma só plataforma. A lei própria de cada país.</h2>
+  <p class="lead">A lei é local, por isso a PleadGlobal é construída país por país &mdash; cada um com suas próprias leis, jurisprudência, formatos judiciais e regras de verificação. Disponível na Índia, com pedidos de acesso antecipado abertos no mundo todo.</p></div>
+  <div class="states reveal"><p class="sh">Disponível na Índia, Estado por Estado</p><div class="sl"><span class="st"><span class="dot live"></span>Uttar Pradesh</span><span class="st"><span class="dot live"></span>Delhi</span><span class="st"><span class="dot live"></span>Haryana</span><span class="st"><span class="dot live"></span>Punjab</span><span class="st"><span class="dot live"></span>Maharashtra</span><span class="st"><span class="dot live"></span>Karnataka</span><span class="st"><span class="dot live"></span>Uttarakhand</span><span class="st"><span class="dot live"></span>Madhya Pradesh</span><span class="st"><span class="dot live"></span>Telangana</span></div><p class="note">A lei muda de Estado para Estado, por isso abrimos Estado por Estado, colocando primeiro na biblioteca as decisões de cada High Court. Está em outro lugar? <a href="../early-access.html" hreflang="en">Peça acesso antecipado</a> e conte onde você atua.</p></div>
+  <p class="center" style="margin-top:28px"><a class="btn ghost" href="global.html">Veja nossos planos globais</a></p>
+</div></section>
+<section><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">Para quem é</span><h2>Feito para todos os envolvidos no caso.</h2></div>
+  <div class="grid" style="margin-top:44px">
+    <a class="card reveal" href="advocates.html"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a4 4 0 0 0 6 0L6 7zm12 0l-3 7a4 4 0 0 0 6 0l-3-7z"/></svg></div><h3>Advogados &rarr;</h3><p>Mais tempo para o direito. Credenciais verificadas. Clientes que encontram você com confiança.</p></a>
+    <a class="card reveal" href="firms.html"><div class="ico gold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8h8v13M8 8h.01M8 12h.01M8 16h.01M16 12h.01M16 16h.01"/></svg></div><h3>Escritórios de advocacia &rarr;</h3><p>Sua equipe, seus casos e seus clientes &mdash; com funções e revisão integradas.</p></a>
+    <a class="card reveal" href="clients.html"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></div><h3>Clientes &rarr;</h3><p>Encontre um advogado verificado, entenda o seu caso e mantenha-se informado.</p></a>
+  </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <div class="center reveal"><span class="eyebrow">Como começar</span><h2>Moldado pela profissão, desde o primeiro dia.</h2></div>
+  <div class="steps" style="margin-top:44px">
+    <div class="step reveal" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)"><h3>Cadastre-se grátis</h3><p>Crie sua conta em dois minutos. Fora da Índia, peça acesso antecipado.</p></div>
+    <div class="step reveal" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)"><h3>Seja verificado</h3><p>Verificamos suas credenciais, para que os clientes possam confiar em cada advogado da plataforma.</p></div>
+    <div class="step reveal" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)"><h3>Redija seu primeiro caso</h3><p>Os primeiros membros têm linha direta com a equipe e ajudam a definir o que vem a seguir.</p></div>
+  </div>
+</div></section>
+<section><div class="wrap"><div class="band reveal"><h2>Comece grátis hoje.</h2><p>Disponível na Índia para advogados e escritórios de advocacia. Fora da Índia, os pedidos de acesso antecipado estão abertos no mundo todo.</p><div class="actions"><a class="btn gold" href="https://app.pleadglobal.com/register?as=advocate">Comece grátis</a><a class="btn ghost" href="../early-access.html" hreflang="en">Acesso antecipado</a></div></div></div></section>
+
+</main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="index.html"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b1f4b"/><path d="M14 29V11h7.5a5.5 5.5 0 0 1 0 11H14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.5" cy="28" r="2.6" fill="#c99a3c"/></svg><span>Plead<b>Global</b></span></a>
+      <p style="margin-top:16px;max-width:330px;color:#aeb9d6">A plataforma de prática jurídica de confiança para advogados, escritórios e as pessoas que eles atendem &mdash; criada na Índia, para o mundo.</p>
+      <p style="margin-top:14px"><a href="mailto:info@pleadglobal.com">info@pleadglobal.com</a></p><p class="social"><a href="https://www.instagram.com/pleadglobal/" target="_blank" rel="noopener me">Instagram</a></p></div>
+    <div><h4>Produto</h4><ul><li><a href="product.html">Nyaya</a></li><li><a href="../security.html" hreflang="en">Confiança e segurança</a></li><li><a href="pricing.html">Preços</a></li><li><a href="../early-access.html" hreflang="en">Acesso antecipado</a></li></ul></div>
+    <div><h4>Soluções</h4><ul><li><a href="advocates.html">Para advogados</a></li><li><a href="firms.html">Para escritórios</a></li><li><a href="clients.html">Para clientes</a></li></ul></div>
+    <div><h4>Empresa</h4><ul><li><a href="../about.html" hreflang="en">Sobre e visão</a></li><li><a href="global.html">No mundo todo</a></li><li><a href="faq.html">Perguntas frequentes</a></li><li><a href="../contact.html" hreflang="en">Contato</a></li></ul></div>
+    <div><h4>Jurídico</h4><ul><li><a href="../privacy.html" hreflang="en">Política de privacidade</a></li><li><a href="../terms.html" hreflang="en">Termos de uso</a></li></ul></div>
+  </div>
+  <div class="base"><span>&copy; 2026 PleadGlobal. Todos os direitos reservados.</span><span>Nada neste site é orientação jurídica.</span></div>
+<p class="langs" style="margin-top:14px;font-size:13px;color:#aeb9d6"><a href="../index.html" hreflang="en" hreflang="en" data-lang-link>English</a> &middot; <a href="../es/index.html" hreflang="es" data-lang-link>Español</a> &middot; <a href="../fr/index.html" hreflang="fr" data-lang-link>Français</a> &middot; <a href="../pt/index.html" hreflang="pt" data-lang-link>Português</a></p></div></footer>
+<script>
+const h=document.getElementById('top');addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>8),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('form[action*="formsubmit.co"]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(f.querySelector('[name=_honey]').value)return;const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Enviando…';fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(r=>r.json()).then(()=>location.href='thanks.html').catch(()=>f.submit())}));
+document.querySelectorAll('.ddb').forEach(b=>b.onclick=e=>{e.stopPropagation();const li=b.parentElement,o=li.classList.contains('open');document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));if(!o)li.classList.add('open')});document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open')));
+document.querySelectorAll('.tour').forEach(t=>t.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{t.querySelectorAll('.tab,.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');t.querySelector('#t-'+b.dataset.t).classList.add('on')}));
+</script>
+<script src="../assistant.js?v=5171a9a6df" defer></script>
+<script>(function(){
+var T={es:['Esta p\u00e1gina est\u00e1 disponible en espa\u00f1ol.','Ver en espa\u00f1ol'],fr:['Cette page existe en fran\u00e7ais.','Voir en fran\u00e7ais'],pt:['Esta p\u00e1gina est\u00e1 dispon\u00edvel em portugu\u00eas.','Ver em portugu\u00eas']};
+var links={},cur=document.documentElement.lang,saved=null;
+document.querySelectorAll('a[data-lang-link]').forEach(function(a){links[a.getAttribute('hreflang')]=a.href;a.addEventListener('click',function(){try{localStorage.setItem('pg-lang',a.getAttribute('hreflang'))}catch(e){}})});
+try{saved=localStorage.getItem('pg-lang')}catch(e){}
+if(cur!=='en')return;
+if(saved&&saved!=='en'&&links[saved]){location.replace(links[saved]);return}
+if(saved)return;
+var want=((navigator.languages&&navigator.languages[0])||navigator.language||'').slice(0,2).toLowerCase();
+if(!T[want]||!links[want])return;
+var bar=document.createElement('div');bar.setAttribute('role','region');bar.setAttribute('aria-label','Language');bar.lang=want;
+bar.style.cssText='position:fixed;left:16px;bottom:18px;z-index:60;background:#0e1730;color:#f3efe6;border:1px solid rgba(232,193,112,.45);border-radius:14px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:500 15px Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100% - 100px)';
+var t=document.createElement('span');t.textContent=T[want][0];if(innerWidth<560)t.hidden=true;
+var go=document.createElement('a');go.href=links[want];go.textContent=T[want][1];go.style.cssText='background:#e8c170;color:#0b1a3f;border-radius:9px;padding:6px 12px;font-weight:700;text-decoration:none;white-space:nowrap';
+go.addEventListener('click',function(){try{localStorage.setItem('pg-lang',want)}catch(e){}});
+var x=document.createElement('button');x.type='button';x.textContent='\u00d7';x.setAttribute('aria-label','Close');x.style.cssText='background:none;border:0;color:#aeb9d6;font-size:22px;cursor:pointer;line-height:1';
+x.addEventListener('click',function(){try{localStorage.setItem('pg-lang','en')}catch(e){}bar.remove()});
+bar.append(t,go,x);document.body.appendChild(bar);
+})()</script>
+</body>
+</html>

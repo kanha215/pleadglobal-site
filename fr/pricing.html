@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarifs pour avocats et cabinets d’avocats | PleadGlobal</title>
+<meta name="description" content="Tarifs PleadGlobal pour avocats et cabinets d’avocats : offres Solo, Firm et Panel, au mois, au trimestre ou à l’année. Prix en roupies pour l’Inde et en dollars américains ailleurs.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pleadglobal.com/fr/pricing.html">
+<link rel="alternate" hreflang="en" href="https://pleadglobal.com/pricing.html">
+<link rel="alternate" hreflang="es" href="https://pleadglobal.com/es/pricing.html">
+<link rel="alternate" hreflang="fr" href="https://pleadglobal.com/fr/pricing.html">
+<link rel="alternate" hreflang="pt" href="https://pleadglobal.com/pt/pricing.html">
+<link rel="alternate" hreflang="x-default" href="https://pleadglobal.com/pricing.html">
+<meta name="keywords" content="legal software pricing, law firm software price, legal practice management software price, case management software for lawyers price India, law firm software cost per user, PleadGlobal, Plead Global, Nyaya">
+<meta property="og:site_name" content="PleadGlobal">
+<meta property="og:title" content="Tarifs pour avocats et cabinets d’avocats | PleadGlobal">
+<meta property="og:description" content="Tarifs PleadGlobal pour avocats et cabinets d’avocats : offres Solo, Firm et Panel, au mois, au trimestre ou à l’année. Prix en roupies pour l’Inde et en dollars américains ailleurs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pleadglobal.com/fr/pricing.html">
+<meta property="og:image" content="https://pleadglobal.com/og-pricing.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tarifs pour avocats et cabinets d’avocats | PleadGlobal">
+<meta name="twitter:description" content="Tarifs PleadGlobal pour avocats et cabinets d’avocats : offres Solo, Firm et Panel, au mois, au trimestre ou à l’année. Prix en roupies pour l’Inde et en dollars américains ailleurs.">
+<meta name="twitter:image" content="https://pleadglobal.com/og-pricing.png">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=cf5ed64e7e">
+<script type="module">// Live dotted-world globe (cobe, MIT licence). Markers: India (early access) and the waitlist regions.
+import createGlobe from 'https://cdn.jsdelivr.net/npm/cobe@2.2.1/+esm';
+
+const markers = [
+  { location: [20.59, 78.96], size: 0.1 },   // India
+  { location: [25.2, 55.27], size: 0.05 },   // UAE
+  { location: [24.71, 46.67], size: 0.04 },  // Saudi Arabia
+  { location: [51.5, -0.12], size: 0.05 },   // UK
+  { location: [48.85, 2.35], size: 0.04 },   // Europe
+  { location: [1.35, 103.82], size: 0.05 },  // Singapore
+  { location: [23.81, 90.41], size: 0.04 },  // Bangladesh
+  { location: [-1.29, 36.82], size: 0.05 },  // Kenya
+  { location: [6.52, 3.38], size: 0.04 },    // Nigeria
+  { location: [40.71, -74.0], size: 0.05 },  // USA
+  { location: [43.65, -79.38], size: 0.04 }, // Canada
+  { location: [-33.87, 151.21], size: 0.05 },// Australia
+];
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// cobe 2 has no animation loop of its own (no onRender, 30 Dec 2026): this page turns the globe by calling update()
+// every frame, only while the globe is on screen and the tab is visible. Drag (mouse or finger) spins it by hand.
+document.querySelectorAll('canvas.cobe').forEach((canvas) => {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let phi = -1.25; // start with India facing the viewer
+  let width = canvas.offsetWidth || 400;
+  let pointer = null, delta = 0, visible = true, frame = 0;
+
+  const globe = createGlobe(canvas, {
+    devicePixelRatio: dpr,
+    width,
+    height: width,
+    phi,
+    theta: 0.28,
+    dark: 1,
+    diffuse: 1.25,
+    mapSamples: 20000,
+    mapBrightness: 7,
+    mapBaseBrightness: 0.02,
+    baseColor: [0.13, 0.16, 0.24],
+    markerColor: [0.91, 0.78, 0.49],
+    glowColor: [0.55, 0.47, 0.3],
+    markers,
+    markerElevation: 0, // cobe 2 lifts markers off the surface by default; 0 draws them flat on it
+  });
+
+  const draw = () => {
+    frame = 0;
+    if (!visible || document.hidden) return;
+    if (!reduce && pointer === null) phi += 0.0035;
+    globe.update({ phi: phi + delta / 200 });
+    frame = requestAnimationFrame(draw);
+  };
+  const start = () => { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw); };
+
+  // Size follows the layout (phone rotation, window resize).
+  new ResizeObserver(() => {
+    const w = canvas.offsetWidth;
+    if (w && w !== width) { width = w; globe.update({ width, height: width }); }
+  }).observe(canvas);
+  // Pause when scrolled away or the tab is hidden: no work, no battery drain.
+  new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; start(); }).observe(canvas);
+  document.addEventListener('visibilitychange', start);
+
+  // Drag to spin. Vertical swipes still scroll the page on phones (touch-action: pan-y).
+  canvas.style.touchAction = 'pan-y';
+  canvas.addEventListener('pointerdown', (e) => { pointer = e.clientX - delta; canvas.style.cursor = 'grabbing'; start(); });
+  const release = () => { pointer = null; canvas.style.cursor = 'grab'; };
+  addEventListener('pointerup', release);
+  addEventListener('pointercancel', release);
+  addEventListener('pointermove', (e) => { if (pointer !== null) delta = e.clientX - pointer; });
+
+  requestAnimationFrame(() => { canvas.style.opacity = '1'; });
+  canvas.addEventListener('webglcontextlost', () => { cancelAnimationFrame(frame); globe.destroy(); });
+  start();
+});
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "PleadGlobal", "alternateName": ["Plead Global", "Pleadglobal"], "brand": {"@type": "Brand", "name": "Nyaya"}, "url": "https://pleadglobal.com", "logo": "https://pleadglobal.com/icon.svg", "sameAs": ["https://www.instagram.com/pleadglobal/"], "knowsAbout": ["Legal drafting", "Legal research", "Law firm software", "Legal technology", "AI for lawyers"], "email": "info@pleadglobal.com", "description": "PleadGlobal builds Nyaya, a legal practice platform for advocates, law firms and their clients. Live in India, early access worldwide.", "areaServed": "Worldwide", "foundingLocation": "India"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "PleadGlobal", "alternateName": ["Plead Global", "Pleadglobal"], "url": "https://pleadglobal.com", "inLanguage": "en"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://pleadglobal.com/#nyaya", "name": "Nyaya", "alternateName": "Nyaya by PleadGlobal", "applicationCategory": "BusinessApplication", "applicationSubCategory": "Legal practice management", "operatingSystem": "Web, Android", "url": "https://pleadglobal.com/pricing.html", "publisher": {"@type": "Organization", "name": "PleadGlobal", "url": "https://pleadglobal.com"}, "offers": [{"@type": "Offer", "name": "Solo (monthly)", "price": "999", "priceCurrency": "INR", "eligibleRegion": {"@type": "Country", "name": "India"}, "url": "https://pleadglobal.com/pricing.html"}, {"@type": "Offer", "name": "Solo (monthly)", "price": "33", "priceCurrency": "USD", "eligibleRegion": {"@type": "Place", "name": "Worldwide (outside India)"}, "url": "https://pleadglobal.com/pricing.html"}, {"@type": "Offer", "name": "Firm (monthly per user)", "price": "1499", "priceCurrency": "INR", "eligibleRegion": {"@type": "Country", "name": "India"}, "url": "https://pleadglobal.com/pricing.html"}, {"@type": "Offer", "name": "Firm (monthly per user)", "price": "49", "priceCurrency": "USD", "eligibleRegion": {"@type": "Place", "name": "Worldwide (outside India)"}, "url": "https://pleadglobal.com/pricing.html"}, {"@type": "Offer", "name": "Panel (monthly per user)", "price": "2499", "priceCurrency": "INR", "eligibleRegion": {"@type": "Country", "name": "India"}, "url": "https://pleadglobal.com/pricing.html"}, {"@type": "Offer", "name": "Panel (monthly per user)", "price": "79", "priceCurrency": "USD", "eligibleRegion": {"@type": "Place", "name": "Worldwide (outside India)"}, "url": "https://pleadglobal.com/pricing.html"}, {"@type": "Offer", "name": "Free (India)", "price": "0", "priceCurrency": "INR", "eligibleRegion": {"@type": "Country", "name": "India"}}]}</script>
+<style>a[hreflang="en"]:not([data-lang-link])::after{content:"EN";margin-left:.45em;padding:1px 4px;border:1px solid currentColor;border-radius:4px;font:700 10px/1.2 Inter,sans-serif;letter-spacing:.06em;opacity:.6;vertical-align:middle;display:inline-block}</style></head>
+<body>
+<header class="top" id="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Accueil PleadGlobal"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b1f4b"/><path d="M14 29V11h7.5a5.5 5.5 0 0 1 0 11H14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.5" cy="28" r="2.6" fill="#c99a3c"/></svg><span>Plead<b>Global</b></span></a>
+  <nav aria-label="Principal">
+    <ul class="links" id="links"><li><a href="index.html">Accueil</a></li><li class="dd"><button class="ddb active" aria-haspopup="true">Produit<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="product.html"><b>Nyaya</b><small>Notre produit : aide et travail juridiques</small></a><a href="../security.html" hreflang="en"><b>Confiance et sécurité</b><small>Confidentialité et protection des données</small></a><a href="pricing.html" class=cur><b>Tarifs</b><small>Offres pour avocats et cabinets</small></a></div></li><li class="dd"><button class="ddb" aria-haspopup="true">Solutions<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="advocates.html"><b>Pour les avocats</b><small>Exercice indépendant</small></a><a href="firms.html"><b>Pour les cabinets</b><small>Équipes, rôles et relecture</small></a><a href="clients.html"><b>Pour les clients</b><small>Trouver un avocat vérifié</small></a></div></li><li class="dd"><button class="ddb" aria-haspopup="true">Entreprise<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddm"><a href="../about.html" hreflang="en"><b>À propos et vision</b><small>Notre raison d’être</small></a><a href="global.html"><b>Dans le monde</b><small>Pays et régions</small></a><a href="faq.html"><b>FAQ</b><small>Questions courantes</small></a><a href="../contact.html" hreflang="en"><b>Contact</b><small>Parler à l’équipe</small></a></div></li><li class="m-only"><a href="https://app.pleadglobal.com/register?as=advocate" rel="noopener">Commencer gratuitement</a></li></ul>
+    <a class="btn sm ghost login" href="https://app.pleadglobal.com/login" rel="noopener">Se connecter</a> <a class="btn sm cta" href="https://app.pleadglobal.com/register?as=advocate" rel="noopener">Commencer gratuitement</a>
+    <button class="menu" aria-label="Ouvrir le menu" aria-controls="links" onclick="document.getElementById('links').classList.toggle('open')">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b1f4b" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </nav>
+</div></header>
+<main>
+
+<section class="page-hero"><div class="wrap center"><span class="eyebrow">Tarifs</span>
+<h1 style="margin:0 auto">Des offres simples. Paiement mensuel, trimestriel ou annuel.</h1>
+<p class="lead">Le paiement trimestriel fait économiser 10 %, l’annuel 20 %. Les prix sont affichés pour votre pays : changez ci-dessous si vous n’y exercez pas.</p></div></section>
+<section><div class="wrap">
+  <div class="center" style="display:flex;flex-direction:column;gap:12px;align-items:center;margin-bottom:34px">
+    <div class="tabs" role="group" aria-label="Pays" style="max-width:420px;width:100%">
+      <button type="button" class="tab" data-region="in" aria-pressed="false">Inde (&#8377;)</button>
+      <button type="button" class="tab" data-region="gl" aria-pressed="false">Hors de l’Inde (US$)</button>
+    </div>
+    <div class="tabs" role="group" aria-label="Facturation" style="max-width:520px;width:100%">
+      <button type="button" class="tab" data-term="m" aria-pressed="false">Mensuelle</button>
+      <button type="button" class="tab" data-term="q" aria-pressed="false">Trimestrielle (&minus;10 %)</button>
+      <button type="button" class="tab" data-term="a" aria-pressed="false">Annuelle (&minus;20 %)</button>
+    </div>
+  </div>
+  <div class="grid"><div class="card reveal plan" data-per-user="0" data-in-m="&#8377;999" data-in-q="&#8377;2,699" data-in-a="&#8377;9,599" data-gl-m="US$33" data-gl-q="US$89" data-gl-a="US$317" data-in-pm="&#8377;800" data-gl-pm="US$26"><span class="pill">Avocats</span><h3 style="margin-top:14px">Solo</h3><div class="price"><span class="amt">&#8377;999</span> <small class="per" style="font:500 15px Inter,sans-serif;color:var(--muted);letter-spacing:0">/ mois</small></div><p class="save note" style="min-height:1.6em;margin:0"></p><p>Pour un avocat ou un solicitor indépendant.</p><ul class="list"><li>Dossiers, audiences et délais de prescription au même endroit</li><li>Espace client et messagerie sécurisée</li><li>Transmission de dossier : NOC, nouvelle vakalatnama ou constitution et autorisation du tribunal suivies étape par étape</li><li>Rédaction par IA : jusqu’à 20 projets complets par jour</li></ul><div style="margin-top:22px"><a class="btn ghost" href="https://app.pleadglobal.com/register?as=advocate">Démarrer</a></div></div><div class="card featured reveal plan" data-per-user="1" data-in-m="&#8377;1,499" data-in-q="&#8377;4,049" data-in-a="&#8377;14,399" data-gl-m="US$49" data-gl-q="US$132" data-gl-a="US$470" data-in-pm="&#8377;1,200" data-gl-pm="US$39"><span class="pill">La plus choisie</span><h3 style="margin-top:14px">Firm</h3><div class="price"><span class="amt">&#8377;1,499</span> <small class="per" style="font:500 15px Inter,sans-serif;color:var(--muted);letter-spacing:0">/ mois par utilisateur</small></div><p class="save note" style="min-height:1.6em;margin:0"></p><p>Pour les cabinets et structures travaillant en équipe (2&ndash;10 personnes).</p><ul class="list"><li>Tout ce que comprend Solo</li><li>Dossiers partagés au sein du cabinet, rôles d’équipe et relecture interne</li><li>Vérification des conflits d’intérêts uniquement après le consentement du client</li><li>Historique protégé par le secret professionnel lorsqu’un dossier change de mains</li><li>Les rappels restent chez l’avocat sortant jusqu’à la fin de la transmission</li></ul><div style="margin-top:22px"><a class="btn gold" href="../early-access.html?type=firm&plan=firm" hreflang="en">Demander une démo</a></div></div><div class="card reveal plan" data-per-user="1" data-in-m="&#8377;2,499" data-in-q="&#8377;6,749" data-in-a="&#8377;23,999" data-gl-m="US$79" data-gl-q="US$213" data-gl-a="US$759" data-in-pm="&#8377;2,000" data-gl-pm="US$63"><span class="pill">Grandes équipes</span><h3 style="margin-top:14px">Panel</h3><div class="price"><span class="amt">&#8377;2,499</span> <small class="per" style="font:500 15px Inter,sans-serif;color:var(--muted);letter-spacing:0">/ mois par utilisateur</small></div><p class="save note" style="min-height:1.6em;margin:0"></p><p>Pour les grands cabinets et les structures à plusieurs équipes (10 personnes et plus).</p><ul class="list"><li>Tout ce que comprend Firm</li><li>Supervision des dossiers, audiences et ordonnances de chaque équipe au même endroit</li><li>Approuvez un changement d’avocat sans perdre une date</li><li>Nos administrateurs ne voient que les métadonnées, jamais vos fichiers</li><li>Un interlocuteur désigné pour la mise en route et une assistance prioritaire</li></ul><div style="margin-top:22px"><a class="btn ghost" href="../contact.html" hreflang="en">Contactez-nous</a></div></div></div>
+  <p class="center note region-in" style="margin-top:26px"><strong>Gratuit en Inde :</strong> profil vérifié, mise en relation avec des clients, recherche dans la bibliothèque juridique et 2 projets complets par IA par jour, sans frais. Prix hors GST.</p>
+  <p class="center note region-gl" style="margin-top:26px" hidden>Votre espace de travail configuré, vos dossiers importés et un accord de traitement des données signé sous 7 jours. La configuration est gratuite avec les offres annuelles. Les prix s’entendent hors taxes locales.</p>
+  <p class="center note" style="margin-top:10px">Paiement sur facture. Les offres mensuelles peuvent être résiliées à tout moment.</p>
+</div></section>
+<script>(function(){
+var region,term='m',L={m:'/ mois',q:'/ trimestre',a:'/ an'};
+try{region=new URLSearchParams(location.search).get('region')||localStorage.getItem('pg-region')}catch(e){}
+if(region!=='in'&&region!=='gl'){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}region=(tz==='Asia/Kolkata'||tz==='Asia/Calcutta')?'in':'gl'}
+function draw(){
+  document.querySelectorAll('.plan').forEach(function(c){
+    var pu=c.dataset.perUser==='1';
+    c.querySelector('.amt').innerHTML=c.getAttribute('data-'+region+'-'+term);
+    c.querySelector('.per').textContent=L[term]+(pu?' par utilisateur':'');
+    c.querySelector('.save').innerHTML=term==='a'?'Soit '+c.getAttribute('data-'+region+'-pm')+' par mois':'';
+  });
+  document.querySelectorAll('[data-region]').forEach(function(b){var on=b.dataset.region===region;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  document.querySelectorAll('[data-term]').forEach(function(b){var on=b.dataset.term===term;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  document.querySelectorAll('.region-in').forEach(function(e){e.hidden=region!=='in'});
+  document.querySelectorAll('.region-gl').forEach(function(e){e.hidden=region!=='gl'});
+}
+document.querySelectorAll('[data-region]').forEach(function(b){b.addEventListener('click',function(){region=b.dataset.region;try{localStorage.setItem('pg-region',region)}catch(e){}draw()})});
+document.querySelectorAll('[data-term]').forEach(function(b){b.addEventListener('click',function(){term=b.dataset.term;draw()})});
+draw();
+})()</script>
+
+</main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="index.html"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b1f4b"/><path d="M14 29V11h7.5a5.5 5.5 0 0 1 0 11H14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.5" cy="28" r="2.6" fill="#c99a3c"/></svg><span>Plead<b>Global</b></span></a>
+      <p style="margin-top:16px;max-width:330px;color:#aeb9d6">La plateforme de confiance pour l’exercice du droit, destinée aux avocats, aux cabinets et à leurs clients : conçue en Inde, pour le monde.</p>
+      <p style="margin-top:14px"><a href="mailto:info@pleadglobal.com">info@pleadglobal.com</a></p><p class="social"><a href="https://www.instagram.com/pleadglobal/" target="_blank" rel="noopener me">Instagram</a></p></div>
+    <div><h4>Produit</h4><ul><li><a href="product.html">Nyaya</a></li><li><a href="../security.html" hreflang="en">Confiance et sécurité</a></li><li><a href="pricing.html">Tarifs</a></li><li><a href="../early-access.html" hreflang="en">Accès anticipé</a></li></ul></div>
+    <div><h4>Solutions</h4><ul><li><a href="advocates.html">Pour les avocats</a></li><li><a href="firms.html">Pour les cabinets</a></li><li><a href="clients.html">Pour les clients</a></li></ul></div>
+    <div><h4>Entreprise</h4><ul><li><a href="../about.html" hreflang="en">À propos et vision</a></li><li><a href="global.html">Dans le monde</a></li><li><a href="faq.html">FAQ</a></li><li><a href="../contact.html" hreflang="en">Contact</a></li></ul></div>
+    <div><h4>Juridique</h4><ul><li><a href="../privacy.html" hreflang="en">Politique de confidentialité</a></li><li><a href="../terms.html" hreflang="en">Conditions d’utilisation</a></li></ul></div>
+  </div>
+  <div class="base"><span>&copy; 2026 PleadGlobal. Tous droits réservés.</span><span>Rien sur ce site ne constitue un conseil juridique.</span></div>
+<p class="langs" style="margin-top:14px;font-size:13px;color:#aeb9d6"><a href="../pricing.html" hreflang="en" hreflang="en" data-lang-link>English</a> &middot; <a href="../es/pricing.html" hreflang="es" data-lang-link>Español</a> &middot; <a href="../fr/pricing.html" hreflang="fr" data-lang-link>Français</a> &middot; <a href="../pt/pricing.html" hreflang="pt" data-lang-link>Português</a></p></div></footer>
+<script>
+const h=document.getElementById('top');addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>8),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('form[action*="formsubmit.co"]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(f.querySelector('[name=_honey]').value)return;const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Envoi en cours…';fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(r=>r.json()).then(()=>location.href='thanks.html').catch(()=>f.submit())}));
+document.querySelectorAll('.ddb').forEach(b=>b.onclick=e=>{e.stopPropagation();const li=b.parentElement,o=li.classList.contains('open');document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));if(!o)li.classList.add('open')});document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open')));
+document.querySelectorAll('.tour').forEach(t=>t.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{t.querySelectorAll('.tab,.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');t.querySelector('#t-'+b.dataset.t).classList.add('on')}));
+</script>
+<script src="../assistant.js?v=5171a9a6df" defer></script>
+<script>(function(){
+var T={es:['Esta p\u00e1gina est\u00e1 disponible en espa\u00f1ol.','Ver en espa\u00f1ol'],fr:['Cette page existe en fran\u00e7ais.','Voir en fran\u00e7ais'],pt:['Esta p\u00e1gina est\u00e1 dispon\u00edvel em portugu\u00eas.','Ver em portugu\u00eas']};
+var links={},cur=document.documentElement.lang,saved=null;
+document.querySelectorAll('a[data-lang-link]').forEach(function(a){links[a.getAttribute('hreflang')]=a.href;a.addEventListener('click',function(){try{localStorage.setItem('pg-lang',a.getAttribute('hreflang'))}catch(e){}})});
+try{saved=localStorage.getItem('pg-lang')}catch(e){}
+if(cur!=='en')return;
+if(saved&&saved!=='en'&&links[saved]){location.replace(links[saved]);return}
+if(saved)return;
+var want=((navigator.languages&&navigator.languages[0])||navigator.language||'').slice(0,2).toLowerCase();
+if(!T[want]||!links[want])return;
+var bar=document.createElement('div');bar.setAttribute('role','region');bar.setAttribute('aria-label','Language');bar.lang=want;
+bar.style.cssText='position:fixed;left:16px;bottom:18px;z-index:60;background:#0e1730;color:#f3efe6;border:1px solid rgba(232,193,112,.45);border-radius:14px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:500 15px Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100% - 100px)';
+var t=document.createElement('span');t.textContent=T[want][0];if(innerWidth<560)t.hidden=true;
+var go=document.createElement('a');go.href=links[want];go.textContent=T[want][1];go.style.cssText='background:#e8c170;color:#0b1a3f;border-radius:9px;padding:6px 12px;font-weight:700;text-decoration:none;white-space:nowrap';
+go.addEventListener('click',function(){try{localStorage.setItem('pg-lang',want)}catch(e){}});
+var x=document.createElement('button');x.type='button';x.textContent='\u00d7';x.setAttribute('aria-label','Close');x.style.cssText='background:none;border:0;color:#aeb9d6;font-size:22px;cursor:pointer;line-height:1';
+x.addEventListener('click',function(){try{localStorage.setItem('pg-lang','en')}catch(e){}bar.remove()});
+bar.append(t,go,x);document.body.appendChild(bar);
+})()</script>
+</body>
+</html>
