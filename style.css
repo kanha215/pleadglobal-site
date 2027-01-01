@@ -277,6 +277,11 @@ nav .links{align-items:center}
 .home-globe{display:flex;justify-content:center;margin:40px auto 10px}
 .home-globe .globe.live{width:min(560px,90vw);max-width:none}
 @media(max-width:980px){.ddm{position:static;transform:none;opacity:1;visibility:visible;display:none;box-shadow:none;background:transparent;border:0;padding:0 0 0 12px;min-width:0}.dd.open .ddm{display:block}.dd:hover .ddm{transform:none}.ddb{width:100%;justify-content:space-between}}
+/* phone menu on the dark theme: the open menu was still the old white panel (pale links, the current section white on
+   white) and the menu icon navy on the dark header (1 Jan 2027) */
+.menu svg{stroke:#f3efe6}
+@media(max-width:980px){nav .links{background:#0d111a;border-bottom:1px solid var(--line);box-shadow:0 30px 60px -25px rgba(0,0,0,.8)}
+ nav .links a.active,.ddb.active{color:var(--gold)}}
 
 /* ================= LEGAL HELP ================= */
 button.btn{cursor:pointer;font-family:inherit}
